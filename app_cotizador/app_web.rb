@@ -11,6 +11,5 @@ get '/cotizar' do
   texto = params['texto']
   return halt 400, 'entrada invalida' if texto.nil? || texto.empty?
 
-  #Cotizador.new.cotizar(texto)
+  Cotizador.new.cotizar(texto)
 end
-

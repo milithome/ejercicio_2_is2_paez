@@ -1,4 +1,4 @@
-require_relative './model/inversor'
+require_relative './model/cotizador'
 
 entrada = ARGV[0]
 
@@ -7,6 +7,6 @@ if entrada.nil?
   exit 1
 end
 
-resultado = Inversor.new.invertir(entrada)
+resultado = Cotizador.new.cotizar(entrada)
 
 puts resultado

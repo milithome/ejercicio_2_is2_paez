@@ -11,19 +11,9 @@ describe 'App web' do
   end
 
   it 'sin entrada muestra error' do
-    get '/invertir?texto='
+    get '/cotizar?texto='
     expect(last_response.status).to eq 400
   end
 
-  it 'inverso de MiCasaLinda es mIcASAlINDA' do
-    get '/invertir?texto=MiCasaLinda'
-    expect(last_response).to be_ok
-    expect(last_response.body).to eq('mIcASAlINDA')
-  end
-
-  it 'inverso con numeros es igual' do
-    get '/invertir?texto=1111'
-    expect(last_response).to be_ok
-    expect(last_response.body).to eq('1111')
-  end
+  # TODO: agregar tests de /cotizar con entrada válida una vez definida la lógica
 end
