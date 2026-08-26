@@ -1,5 +1,8 @@
+require_relative 'exception/cotizador_vacio'
 class Cotizador
+  def initialize; end
+
   def cotizar(texto)
-    # TODO: implementar lógica de cotización
+    raise CotizadorVacio if texto.nil? || texto.empty?
   end
 end
