@@ -10,4 +10,4 @@ end
 
 resultado = Cotizador.new.cotizar(entrada)
 
-puts resultado.to_json
+puts({ ci: resultado[:ci].to_f, vm: resultado[:vm].to_f }.to_json)
