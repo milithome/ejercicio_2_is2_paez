@@ -16,4 +16,7 @@ describe 'Cotizador' do
   it 'Se quiere cotizar un Vehiculo con un cilindrado invalido, deberia saltar la excepcion CilindradaNoSoportada' do
     expect { cotizador.cotizar("tipo,auto,cilindrada,10,kilometros,1000") }.to raise_error(CilindradaNoSoportada)
   end
+  it 'Se quiere cotizar un Vehiculo con un kilometraje invalido, deberia saltar la excepcion KilometrajeNoSoportado' do
+    expect { cotizador.cotizar("tipo,auto,cilindrada,1600,kilometros,-20") }.to raise_error(KilometrajeNoSoportado)
+  end
 end
