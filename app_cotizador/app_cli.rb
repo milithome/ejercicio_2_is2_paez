@@ -1,4 +1,5 @@
 require_relative './model/cotizador'
+require 'json'
 
 entrada = ARGV[0]
 
@@ -9,4 +10,4 @@ end
 
 resultado = Cotizador.new.cotizar(entrada)
 
-puts resultado
+puts resultado.to_json
