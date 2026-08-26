@@ -72,4 +72,8 @@ describe 'Cotizador' do
     expect(resultado[:ci]).to eq(3.round(1))
     expect(resultado[:vm]).to eq(9.round(1))
   end
+  it 'Se calcula valor de mercado actual sin implementar en la subclase, deberia lanzar NotImplementedError' do
+    vehiculo = Vehiculo.new(1600, 100)
+    expect { vehiculo.calcular_valor_de_mercado_actual(1.0) }.to raise_error(NotImplementedError)
+  end
 end
