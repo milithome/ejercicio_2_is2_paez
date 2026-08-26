@@ -22,6 +22,6 @@ describe 'Cotizador' do
   it 'Se quiere cotizar un Vehiculo con datos correctos, deberia generarse correctamente el objeto Vehiculo' do
     resultado = cotizador.cotizar('tipo,auto,cilindrada,1600,kilometros,10000')
 
-    expect(resultado).to be_a(Vehiculo)
+    expect(resultado).to be_a(Auto)
   end
 end
