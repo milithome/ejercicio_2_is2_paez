@@ -15,7 +15,12 @@ class Cotizador
       datos['cilindrada'].to_i,
       datos['kilometros'].to_i
     )
-    vehiculo.calcular_coeficiente_impositivo_actual.round(2)
+
+    ci = vehiculo.calcular_coeficiente_impositivo_actual
+
+    vm = vehiculo.calcular_valor_de_mercado_actual(ci)
+
+    {ci: ci.round(1), vm: vm.round(1)}
   end
 
   private
