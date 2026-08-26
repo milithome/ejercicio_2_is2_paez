@@ -4,4 +4,8 @@ class Camioneta < Vehiculo
   def precio_base
     1500
   end
+
+  def calcular_valor_de_mercado_actual(coeficiente_impositivo_actual)
+    3 * (coeficiente_impositivo_actual * precio_base) / ((@kilometros + @cilindrada) * 0.3)
+  end
 end
