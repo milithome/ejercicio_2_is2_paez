@@ -1,5 +1,7 @@
 require_relative '../vehiculo'
 
 class Auto < Vehiculo
-  PRECIO_BASE = 1000
+  def precio_base
+    1000
+  end
 end
