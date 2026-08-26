@@ -9,7 +9,6 @@ class Cotizador
 
     datos = parsear_datos(texto)
 
-    # @type [Vehiculo] vehiculo
     vehiculo = VehiculoFactory.crear(
       datos['tipo'],
       datos['cilindrada'].to_i,
