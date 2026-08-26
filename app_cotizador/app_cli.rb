@@ -8,6 +8,10 @@ if entrada.nil?
   exit 1
 end
 
-resultado = Cotizador.new.cotizar(entrada)
-
-puts({ ci: resultado[:ci].to_f, vm: resultado[:vm].to_f }.to_json)
+begin
+  resultado = Cotizador.new.cotizar(entrada)
+  puts({ ci: resultado[:ci].to_f, vm: resultado[:vm].to_f }.to_json)
+rescue StandardError
+  puts 'error: datos de entrada invalidos'
+  exit 1
+end

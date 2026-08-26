@@ -11,6 +11,12 @@ describe 'App web' do
     Sinatra::Application
   end
 
+  it 'la raiz responde con un mensaje de bienvenida' do
+    get '/'
+    expect(last_response.status).to eq 200
+    expect(last_response.body).to eq 'cotizador web app'
+  end
+
   it 'Se envia una entrada vacia,deberia mostrar error' do
     get '/cotizar'
     expect(last_response.status).to eq 400
