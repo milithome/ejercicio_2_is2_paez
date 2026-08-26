@@ -1,6 +1,7 @@
 require_relative '../model/cotizador'
 require_relative '../model/exception/cotizador_vacio'
 require_relative '../model/exception/vehiculo_no_listado'
+require_relative '../model/exception/cilindrada_no_soportada'
 
 describe 'Cotizador' do
   let(:cotizador) { Cotizador.new }
@@ -10,6 +11,9 @@ describe 'Cotizador' do
 
   end
   it 'Se quiere cotizar un Vehiculo no listado, deberia saltar la excepcion VehiculoNoListado' do
-    expect { cotizador.cotizar("tipo,moto,cilindrado,1000,kilometros,1000") }.to raise_error(VehiculoNoListado)
+    expect { cotizador.cotizar("tipo,moto,cilindrada,1000,kilometros,1000") }.to raise_error(VehiculoNoListado)
+  end
+  it 'Se quiere cotizar un Vehiculo con un cilindrado invalido, deberia saltar la excepcion CilindradaNoSoportada' do
+    expect { cotizador.cotizar("tipo,auto,cilindrada,10,kilometros,1000") }.to raise_error(CilindradaNoSoportada)
   end
 end

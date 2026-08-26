@@ -9,9 +9,9 @@ class Cotizador
     datos = texto.split(',').map(&:strip).each_slice(2).to_h
 
     tipo = datos['tipo']
-    cilindrado = datos['cilindrado'].to_i
+    cilindrada = datos['cilindrada'].to_i
     kilometros = datos['kilometros'].to_i
 
-    Vehiculo.new(tipo, cilindrado, kilometros)
+    Vehiculo.new(tipo, cilindrada, kilometros)
   end
 end
