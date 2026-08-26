@@ -7,6 +7,9 @@ describe 'App cli' do
     expect(resultado.strip).to eq 'error: entrada requerida'
   end
 
-  # TODO: agregar tests de app_cli.rb con entrada válida una vez definida la lógica de cotizar
+  it 'con entrada valida imprime ci y vm en formato json' do
+    resultado = `ruby app_cli.rb "tipo,auto,cilindrada,1000,kilometros,1000"`
+    expect(resultado.strip).to eq '{"ci":1.0,"vm":500.0}'
+  end
 
 end
