@@ -76,4 +76,8 @@ describe 'Cotizador' do
     vehiculo = Vehiculo.new(1600, 100)
     expect { vehiculo.calcular_valor_de_mercado_actual(1.0) }.to raise_error(NotImplementedError)
   end
+  it 'Se intenta usar precio base sin implementar en la subclase, deberia lanzar NotImplementedError' do
+    vehiculo = Vehiculo.new(1600, 100)
+    expect { vehiculo.send(:precio_base) }.to raise_error(NotImplementedError)
+  end
 end
