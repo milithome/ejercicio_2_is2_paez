@@ -7,16 +7,21 @@ describe 'Cotizador' do
   let(:cotizador) { Cotizador.new }
 
   it 'Se quiere cotizar pero se manda "" o nil por parametro, deberia saltar la excepcion CotizadorVacio' do
-    expect { cotizador.cotizar("") }.to raise_error(CotizadorVacio)
+    expect { cotizador.cotizar('') }.to raise_error(CotizadorVacio)
 
   end
   it 'Se quiere cotizar un Vehiculo no listado, deberia saltar la excepcion VehiculoNoListado' do
-    expect { cotizador.cotizar("tipo,moto,cilindrada,1000,kilometros,1000") }.to raise_error(VehiculoNoListado)
+    expect { cotizador.cotizar('tipo,moto,cilindrada,1000,kilometros,1000') }.to raise_error(VehiculoNoListado)
   end
   it 'Se quiere cotizar un Vehiculo con un cilindrado invalido, deberia saltar la excepcion CilindradaNoSoportada' do
-    expect { cotizador.cotizar("tipo,auto,cilindrada,10,kilometros,1000") }.to raise_error(CilindradaNoSoportada)
+    expect { cotizador.cotizar('tipo,auto,cilindrada,10,kilometros,1000') }.to raise_error(CilindradaNoSoportada)
   end
   it 'Se quiere cotizar un Vehiculo con un kilometraje invalido, deberia saltar la excepcion KilometrajeNoSoportado' do
-    expect { cotizador.cotizar("tipo,auto,cilindrada,1600,kilometros,-20") }.to raise_error(KilometrajeNoSoportado)
+    expect { cotizador.cotizar('tipo,auto,cilindrada,1600,kilometros,-20') }.to raise_error(KilometrajeNoSoportado)
+  end
+  it 'Se quiere cotizar un Vehiculo con datos correctos, deberia generarse correctamente el objeto Vehiculo' do
+    resultado = cotizador.cotizar('tipo,auto,cilindrada,1600,kilometros,10000')
+
+    expect(resultado).to be_a(Vehiculo)
   end
 end
