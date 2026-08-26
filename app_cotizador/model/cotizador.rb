@@ -20,7 +20,7 @@ class Cotizador
 
     vm = vehiculo.calcular_valor_de_mercado_actual(ci)
 
-    {ci: ci.round(1), vm: vm.round(1)}
+    {ci: ci.to_f.round(1), vm: vm.to_f.round(1)}
   end
 
   private
