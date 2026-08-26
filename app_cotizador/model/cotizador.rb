@@ -1,6 +1,7 @@
 require_relative 'exception/cotizador_vacio'
 require_relative 'vehiculo_factory'
 require_relative 'vehiculo'
+require_relative 'cotizacion'
 class Cotizador
   def initialize; end
 
@@ -19,7 +20,7 @@ class Cotizador
 
     vm = vehiculo.calcular_valor_de_mercado_actual(ci)
 
-    {ci: ci.to_f.round(1), vm: vm.to_f.round(1)}
+    Cotizacion.new(ci, vm)
   end
 
   private

@@ -10,7 +10,7 @@ end
 
 begin
   resultado = Cotizador.new.cotizar(entrada)
-  puts({ ci: resultado[:ci], vm: resultado[:vm] }.to_json)
+  puts({ ci: resultado.ci, vm: resultado.vm }.to_json)
 rescue StandardError
   puts 'error: datos de entrada invalidos'
   exit 1

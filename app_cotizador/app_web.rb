@@ -20,7 +20,7 @@ get '/cotizar' do
   begin
     resultado = Cotizador.new.cotizar(texto)
     status 200
-    { ci: resultado[:ci], vm: resultado[:vm] }.to_json
+    { ci: resultado.ci, vm: resultado.vm }.to_json
   rescue StandardError
     status 400
     { error: 'datos de entrada invalidos' }.to_json
