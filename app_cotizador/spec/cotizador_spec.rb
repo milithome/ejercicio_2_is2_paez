@@ -34,4 +34,9 @@ describe 'Cotizador' do
 
     expect(resultado).to be_a(Camion)
   end
+  it 'Se quiere cotizar un Camioneta con datos correctos, deberia generarse correctamente el objeto Camioneta' do
+    resultado = VehiculoFactory.crear('camioneta', 2000, 1000)
+
+    expect(resultado).to be_a(Camioneta)
+  end
 end
