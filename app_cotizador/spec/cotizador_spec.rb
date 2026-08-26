@@ -19,13 +19,18 @@ describe 'Cotizador' do
   it 'Se quiere cotizar un Vehiculo con un kilometraje invalido, deberia saltar la excepcion KilometrajeNoSoportado' do
     expect { cotizador.cotizar('tipo,auto,cilindrada,1600,kilometros,-20') }.to raise_error(KilometrajeNoSoportado)
   end
+  it 'Se quiere cotizar un Vehiculo con datos correctos, deberia generarse correctamente el objeto Vehiculo' do
+    resultado = VehiculoFactory.crear('auto', 1600, 10_000)
+
+    expect(resultado).to be_a(Vehiculo)
+  end
   it 'Se quiere cotizar un Auto con datos correctos, deberia generarse correctamente el objeto Auto' do
-    resultado = cotizador.cotizar('tipo,auto,cilindrada,1600,kilometros,10000')
+    resultado = VehiculoFactory.crear('auto', 1600, 10_000)
 
     expect(resultado).to be_a(Auto)
   end
   it 'Se quiere cotizar un Camion con datos correctos, deberia generarse correctamente el objeto Camion' do
-    resultado = cotizador.cotizar('tipo,camion,cilindrada,2000,kilometros,5000')
+    resultado = VehiculoFactory.crear('camion', 1000, 5000)
 
     expect(resultado).to be_a(Camion)
   end
