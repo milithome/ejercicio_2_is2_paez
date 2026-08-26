@@ -66,4 +66,10 @@ describe 'Cotizador' do
     expect(resultado[:ci]).to eq(4.round(1))
     expect(resultado[:vm]).to eq(7.3)
   end
+  it 'Se quiere cotizar una Camioneta cilindrada de 2000 y kilometros 3000, deberia devolver un coeficiente impositivo de 3.0 y un valor de mercado de 9.0' do
+    resultado = cotizador.cotizar('tipo,camioneta,cilindrada,2000,kilometros,3000')
+
+    expect(resultado[:ci]).to eq(3.round(1))
+    expect(resultado[:vm]).to eq(9.round(1))
+  end
 end
