@@ -9,15 +9,15 @@ class Vehiculo
     @kilometros = kilometros
   end
 
-  def precio_base
-    raise NotImplementedError, "#{self.class} debe implementar #precio_base"
-  end
-
   def calcular_coeficiente_impositivo_actual
     (precio_base * @cilindrada) / 1_000_000
   end
 
   def calcular_valor_de_mercado_actual(_coeficiente)
     raise NotImplementedError, "#{self.class} debe implementar #calcular_valor_de_mercado_actual"
+  end
+
+  def precio_base
+    raise NotImplementedError, "#{self.class} debe implementar #precio_base"
   end
 end

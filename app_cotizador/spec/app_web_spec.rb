@@ -11,9 +11,7 @@ describe 'App web' do
   end
 
   it 'sin entrada muestra error' do
-    get '/cotizar?texto='
+    get '/cotizar'
     expect(last_response.status).to eq 400
   end
-
-  # TODO: agregar tests de /cotizar con entrada válida una vez definida la lógica
 end
