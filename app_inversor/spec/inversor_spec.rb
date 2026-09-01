@@ -1,6 +1,6 @@
 require 'spec_helper'
 
-describe 'Inversor' do
+describe 'Cotizador' do
 
   it 'inverso de hola es HOLA' do
     resultado = Inversor.new.invertir 'hola'

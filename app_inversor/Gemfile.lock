@@ -128,6 +128,8 @@ GEM
     rubocop-rspec (3.5.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.72, >= 1.72.1)
+    ruby-debug-ide (0.7.5)
+      rake (>= 0.8.1)
     ruby-progressbar (1.13.0)
     ruby2_keywords (0.0.5)
     shellany (0.0.1)
@@ -181,6 +183,7 @@ DEPENDENCIES
   rspec
   rubocop
   rubocop-rspec
+  ruby-debug-ide
   simplecov
   sinatra
   sinatra-contrib

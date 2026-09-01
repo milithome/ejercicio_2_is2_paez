@@ -1,0 +1,2 @@
+class CotizadorVacio < StandardError
+end
