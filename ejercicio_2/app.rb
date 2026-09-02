@@ -18,7 +18,7 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioUsuarios.new)
+  set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioProductos.new)
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -72,6 +72,13 @@ post '/usuarios' do
   usuario = sistema.crear_usuario(@params[:email])
   status 201
   { id: usuario.id, email: usuario.email }.to_json
+end
+
+post '/productos' do
+  logger.debug("POST /productos: #{@params}")
+  producto = sistema.crear_producto(@params[:nombre], @params[:precio])
+  status 201
+  { id: producto.id, nombre: producto.nombre, precio: producto.precio }.to_json
 end
 
 get '/openapi.json' do
