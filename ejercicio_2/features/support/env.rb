@@ -1,16 +1,19 @@
+ENV['APP_MODE']
 require 'faraday'
 require 'json'
 require 'rspec/expectations'
+require_relative '../../app'
 require 'rspec'
 require 'rack/test'
 require 'sinatra'
 
+Sequel.extension :migration
+Sequel::Migrator.run(DB, 'db/migrations')
 RACK_ENV = 'test'.freeze
 BASE_URL = 'http://localhost:4567'.freeze
 if ENV['BASE_URL']
   BASE_URL = ENV['BASE_URL']
 else
-  require_relative '../../app'
   # rubocop:disable Style/MixinUsage
   include Rack::Test::Methods
   # rubocop:enable Style/MixinUsage
