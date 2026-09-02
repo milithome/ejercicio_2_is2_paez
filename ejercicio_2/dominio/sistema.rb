@@ -19,4 +19,9 @@ class Sistema
     @repositorio_productos.save(producto)
     producto
   end
+
+  def reset
+    @repositorio_usuarios.delete_all
+    @repositorio_productos.delete_all
+  end
 end

@@ -55,6 +55,8 @@ get '/version' do
 end
 
 post '/reset' do
+  logger.debug('POST /reset')
+  sistema.reset
   status 200
 end
 
