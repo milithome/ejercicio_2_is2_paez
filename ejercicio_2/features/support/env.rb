@@ -10,6 +10,7 @@ BASE_URL = 'http://localhost:4567'.freeze
 if ENV['BASE_URL']
   BASE_URL = ENV['BASE_URL']
 else
+  require_relative '../../app'
   # rubocop:disable Style/MixinUsage
   include Rack::Test::Methods
   # rubocop:enable Style/MixinUsage
