@@ -7,7 +7,6 @@ Característica: Altas
       Cuando creo el producto "Fideos" que cuesta 8
       Entonces el producto queda creado
 
-  @wip
   Regla: no pueden crearse productos repetidos
 
     Escenario: AP1 - Cuando doy de alta un producto repetido obtengo error
@@ -15,7 +14,7 @@ Característica: Altas
       Cuando creo otro producto "Gaseosa"
       Entonces entonces obtengo error
 
-    @wip
+  @wip
   Regla: no pueden crearse promos con precio negativo
 
     Escenario: AP2 - Cuando doy de alta una promo con descuento negativo obtengo error

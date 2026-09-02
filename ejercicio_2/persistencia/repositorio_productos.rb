@@ -4,6 +4,11 @@ class RepositorioProductos < AbstractRepository
   self.table_name = :productos
   self.model_class = 'Producto'
 
+  def find_by_nombre(nombre)
+    encontrado = dataset.first(nombre: nombre)
+    encontrado.nil? ? nil : load_object(encontrado)
+  end
+
   protected
 
   def load_object(a_hash)

@@ -1,3 +1,5 @@
+require_relative '../persistencia/repositorio_productos'
+require_relative 'excepciones/producto_duplicado'
 class Sistema
   def initialize(repositorio_usuarios, repositorio_productos = nil)
     @repositorio_usuarios = repositorio_usuarios
@@ -15,6 +17,8 @@ class Sistema
   end
 
   def crear_producto(nombre, precio)
+    raise ProductoDuplicado if @repositorio_productos.find_by_nombre(nombre)
+
     producto = Producto.new(nombre, precio)
     @repositorio_productos.save(producto)
     producto

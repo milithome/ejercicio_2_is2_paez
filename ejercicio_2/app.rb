@@ -81,6 +81,9 @@ post '/productos' do
   producto = sistema.crear_producto(@params[:nombre], @params[:precio])
   status 201
   { id: producto.id, nombre: producto.nombre, precio: producto.precio }.to_json
+rescue ProductoDuplicado
+  status 400
+  { error: 'El producto ya existe' }.to_json
 end
 
 get '/openapi.json' do
