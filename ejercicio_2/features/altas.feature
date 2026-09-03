@@ -25,10 +25,11 @@ Característica: Altas
   Regla: no pueden crearse productos con precio negativo
 
     Escenario: AP3 - Cuando doy de alta un producto con precio negativo obtengo error
+      Dado el producto "Gaseosa" que cuesta 10
       Cuando el producto "Gaseosa" que cuesta -10
       Entonces entonces obtengo error
 
-  @wip
+    @wip
   Regla: no pueden crearse mas de una promo sobre el mismo producto
 
     Escenario: AP4 - Cuando doy de alta una promo del mismo tipo sobre el mismo producto obtengo error
