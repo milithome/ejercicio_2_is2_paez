@@ -1,0 +1,16 @@
+@urlBase=http://localhost:3000
+###
+
+# crear producto
+POST {{urlBase}}/productos
+content-type: application/json
+
+{
+  "nombre": "Helado",
+  "precio": 4
+}
+
+###
+
+# listar usuarios
+GET {{urlBase}}/productos
