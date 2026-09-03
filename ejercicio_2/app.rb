@@ -18,7 +18,7 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
-  set :sistema, Sistema.new(RepositorioUsuarios.new, RepositorioProductos.new)
+  set :sistema, Sistema.new(RepositorioProductos.new)
   customer_logger.info('Iniciando sistema...')
 end
 
@@ -58,22 +58,6 @@ post '/reset' do
   logger.debug('POST /reset')
   sistema.reset
   status 200
-end
-
-get '/usuarios' do
-  logger.debug("GET /usuarios: #{@params}")
-  usuarios = sistema.usuarios
-  respuesta = []
-  usuarios.map { |u| respuesta << { email: u.email, id: u.id } }
-  status 200
-  json(respuesta)
-end
-
-post '/usuarios' do
-  logger.debug("POST /usuarios: #{@params}")
-  usuario = sistema.crear_usuario(@params[:email])
-  status 201
-  { id: usuario.id, email: usuario.email }.to_json
 end
 
 post '/productos' do
