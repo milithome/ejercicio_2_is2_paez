@@ -84,6 +84,9 @@ post '/productos' do
 rescue ProductoDuplicado
   status 400
   { error: 'El producto ya existe' }.to_json
+rescue PrecioInvalido
+  status 400
+  { error: 'El precio no puede ser negativo' }.to_json
 end
 
 get '/openapi.json' do

@@ -24,7 +24,6 @@ Característica: Altas
 
   Regla: no pueden crearse productos con precio negativo
 
-    @wip
     Escenario: AP3 - Cuando doy de alta un producto con precio negativo obtengo error
       Cuando el producto "Gaseosa" que cuesta -10
       Entonces entonces obtengo error
