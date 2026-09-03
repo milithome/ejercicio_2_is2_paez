@@ -56,6 +56,11 @@ describe 'Sistema' do
       expect { sistema.crear_producto('Gaseosa', 15) }.to raise_error(ProductoDuplicado)
       expect(repositorio_productos).not_to have_received(:save)
     end
+    it 'lanza PrecioInvalido si el precio es negativo' do
+      allow(repositorio_productos).to receive(:find_by_nombre).with('Gaseosa').and_return(nil)
+
+      expect { sistema.crear_producto('Gaseosa', -10) }.to raise_error(PrecioInvalido)
+    end
   end
 
   describe '#reset' do
