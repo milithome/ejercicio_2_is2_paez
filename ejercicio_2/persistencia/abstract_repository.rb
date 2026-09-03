@@ -1,4 +1,5 @@
 require 'sequel'
+require_relative '../dominio/excepciones/object_not_found'
 
 class AbstractRepository
   def save(a_record)
