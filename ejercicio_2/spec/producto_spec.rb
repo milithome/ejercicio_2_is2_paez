@@ -1,6 +1,7 @@
 require_relative '../dominio/producto'
 
 describe 'Producto' do
+
   it 'se crea con nombre y precio' do
     producto = Producto.new('Gaseosa', 10)
 
