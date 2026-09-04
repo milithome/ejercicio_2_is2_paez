@@ -75,6 +75,12 @@ end
 
 post '/carritos' do
   logger.debug("POST /carritos: #{@params}")
+  sistema.crear_carrito(@params[:idCarrito], @params[:nombreProducto], @params[:cantidadProducto])
+rescue ProductoInexistente
+  status 400
+  {
+    error: 'El producto agregado no existe'
+  }
 end
 
 get '/openapi.json' do
