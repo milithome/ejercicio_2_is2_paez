@@ -16,7 +16,6 @@ Característica: Carrito
       Cuando agrego 2 de ""
       Entonces entonces obtengo error
 
-  @wip
   Regla: no pueden agregarse cantidades de producto negativas
 
     Escenario: CR3 - Cuando agrego una cantidad negativa obtengo error
