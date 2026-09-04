@@ -46,7 +46,7 @@ describe 'Sistema' do
       expect { sistema.agregar_al_carrito(1, 'Gaseosa', -2) }.to raise_error(CantidadInvalida)
     end
 
-    xit 'lanza CantidadInvalida si la cantidad que se agrega al carrito es 0' do
+    it 'lanza CantidadInvalida si la cantidad que se agrega al carrito es 0' do
       sistema.crear_producto('Gaseosa', 10)
       expect { sistema.agregar_al_carrito(1, 'Gaseosa', 0) }.to raise_error(CantidadInvalida)
     end
