@@ -7,10 +7,10 @@ content-type: application/json
 
 {
   "nombre": "Helado",
-  "precio": 4
+  "precio": -4
 }
 
 ###
 
-# listar usuarios
+# listar productos
 GET {{urlBase}}/productos
