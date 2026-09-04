@@ -1,3 +1,7 @@
+Dado('que tengo un carrito con id {int}') do |id|
+  @carrito_id = id
+end
+
 Cuando('creo el carrito') do
   @response = Faraday.post(CART_URL, '', 'Content-Type' => 'application/json')
 end
