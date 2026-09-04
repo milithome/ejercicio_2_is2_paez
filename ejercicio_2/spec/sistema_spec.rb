@@ -41,7 +41,7 @@ describe 'Sistema' do
       expect { sistema.agregar_al_carrito(1, 'Maracas', 2) }.to raise_error(ProductoInexistente)
     end
 
-    xit 'lanza CantidadInvalida si la cantidad que se agrega al carrito es negativa' do
+    it 'lanza CantidadInvalida si la cantidad que se agrega al carrito es negativa' do
       sistema.crear_producto('Gaseosa', 10)
       expect { sistema.agregar_al_carrito(1, 'Gaseosa', -2) }.to raise_error(CantidadInvalida)
     end
