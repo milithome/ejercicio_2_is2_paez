@@ -83,6 +83,11 @@ rescue ProductoInexistente
   {
     error: 'El producto agregado no existe'
   }
+rescue CantidadInvalida
+  status 400
+  {
+    error: 'La cantidad no puede ser negativo'
+  }
 end
 
 get '/openapi.json' do
