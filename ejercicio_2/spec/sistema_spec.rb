@@ -38,6 +38,10 @@ describe 'Sistema' do
     it 'lanza ProductoInexistente si el producto que se agrega al carrito no fue dado de alta previamente' do
       expect { sistema.agregar_al_carrito(1, 'Maracas', 2) }.to raise_error(ProductoInexistente)
     end
+
+    xit 'lanza CantidadInvalida si la cantidad que se agrega al carrito es negativa' do
+      expect { sistema.agregar_al_carrito(1, 'Maracas', -2) }.to raise_error(CantidadInvalida)
+    end
   end
 
   describe '#reset' do
