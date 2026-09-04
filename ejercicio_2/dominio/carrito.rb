@@ -7,7 +7,7 @@ class Carrito
   end
 
   def agregar_producto(producto, cantidad)
-    raise CantidadInvalida if cantidad.negative?
+    raise CantidadInvalida if cantidad <= 0
 
     @productos << { producto: producto, cantidad: cantidad }
   end
