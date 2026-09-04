@@ -23,7 +23,6 @@ Característica: Carrito
       Cuando agrego -3 de "Gaseosa"
       Entonces entonces obtengo error
 
-  @wip
   Regla: no puede agregarse cantidad de producto igual a 0
 
     Escenario: CR4 - Cuando agrego una cantidad igual a 0 obtengo error
