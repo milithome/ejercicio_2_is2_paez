@@ -37,4 +37,4 @@ Característica: Carrito
     Escenario: CR5 - Cuando agrego una cantidad válida de un producto dado de alta se agrega correctamente
       Dado que tengo un carrito con id 1
       Cuando agrego 2 de "Gaseosa"
-      Entonces me devuelve los productos del carrito
+      Entonces obtengo la cantidad de items del carrito

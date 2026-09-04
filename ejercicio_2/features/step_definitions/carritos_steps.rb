@@ -11,8 +11,8 @@ Cuando('agrego {int} de {string}') do |cantidad, producto|
   @response = Faraday.post(CART_URL, @request.to_json, 'Content-Type' => 'application/json')
 end
 
-Entonces('me devuelve los productos del carrito') do
+Entonces('obtengo la cantidad de items del carrito') do
   json_response = JSON.parse(@response.body)
   expect(@response.status).to eq(200)
-  expect(json_response['productos']).not_to be_nil
+  expect(json_response['cantidad_de_items']).not_to be_nil
 end
