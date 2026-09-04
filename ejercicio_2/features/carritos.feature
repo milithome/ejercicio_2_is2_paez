@@ -9,7 +9,6 @@ Característica: Carrito
       Cuando agrego 2 de "CosaInexistente"
       Entonces entonces obtengo error
 
-  @wip
   Regla: no pueden agregarse productos vacíos
 
     Escenario: CR2 - Cuando agrego un producto sin nombre obtengo error
