@@ -2,7 +2,6 @@
 
 Característica: Carrito
 
-  @wip
   Regla: no pueden agregarse productos no dados de alta
 
     Escenario: CR1 - Cuando agrego un producto no dado de alta obtengo error
