@@ -1,0 +1,2 @@
+class CantidadCero < StandardError
+end

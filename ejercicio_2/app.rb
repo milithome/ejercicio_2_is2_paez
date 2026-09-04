@@ -88,6 +88,11 @@ rescue CantidadInvalida
   {
     error: 'La cantidad no puede ser negativo'
   }
+rescue CantidadCero
+  status 400
+  {
+    error: 'La cantidad no puede ser 0'
+  }
 end
 
 get '/openapi.json' do
