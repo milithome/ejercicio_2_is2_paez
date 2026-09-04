@@ -20,3 +20,9 @@ Entonces('el carrito queda creado con id {int}') do |id|
   expect(@response.status).to eq(201)
   expect(json_response['id']).to eq(id)
 end
+
+Entonces('me devuelve los productos del carrito') do
+  json_response = JSON.parse(@response.body)
+  expect(@response.status).to eq(200)
+  expect(json_response['productos']).not_to be_nil
+end
