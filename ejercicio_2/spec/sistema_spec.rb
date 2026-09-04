@@ -34,6 +34,10 @@ describe 'Sistema' do
     it 'lanza PrecioInvalido si el precio es negativo' do
       expect { sistema.crear_producto('Gaseosa', -10) }.to raise_error(PrecioInvalido)
     end
+
+    xit 'lanza ProductoInexistente si el producto que se agrega al carrito no fue dado de alta previamente' do
+      expect { sistema.crear_carrito(1, 'Maracas', 2) }.to raise_error(ProductoInexistente)
+    end
   end
 
   describe '#reset' do
