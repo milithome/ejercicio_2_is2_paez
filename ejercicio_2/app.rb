@@ -86,12 +86,7 @@ rescue ProductoInexistente
 rescue CantidadInvalida
   status 400
   {
-    error: 'La cantidad no puede ser negativo'
-  }
-rescue CantidadCero
-  status 400
-  {
-    error: 'La cantidad no puede ser 0'
+    error: 'La cantidad no puede ser negativa o 0'
   }
 end
 
