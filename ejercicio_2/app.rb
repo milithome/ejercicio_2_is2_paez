@@ -75,7 +75,9 @@ end
 
 post '/carritos' do
   logger.debug("POST /carritos: #{@params}")
-  sistema.crear_carrito(@params[:idCarrito], @params[:nombreProducto], @params[:cantidadProducto])
+  sistema.agregar_al_carrito(@params[:idCarrito],
+                             @params[:nombreProducto],
+                             @params[:cantidadProducto])
 rescue ProductoInexistente
   status 400
   {

@@ -36,7 +36,7 @@ describe 'Sistema' do
     end
 
     xit 'lanza ProductoInexistente si el producto que se agrega al carrito no fue dado de alta previamente' do
-      expect { sistema.crear_carrito(1, 'Maracas', 2) }.to raise_error(ProductoInexistente)
+      expect { sistema.agregar_al_carrito(1, 'Maracas', 2) }.to raise_error(ProductoInexistente)
     end
   end
 
