@@ -29,8 +29,7 @@ Característica: Carrito
   Regla: no pueden agregarse cantidades de producto negativas
 
     Escenario: CR4 - Cuando agrego una cantidad negativa obtengo error
-      Dado el carrito con id 1 tiene el producto "Gaseosa" dado de alta
-      Y que tengo un carrito con id 1
+      Dado que tengo un carrito con id 1
       Cuando agrego -3 de "Gaseosa"
       Entonces entonces obtengo error
 
@@ -38,8 +37,7 @@ Característica: Carrito
   Regla: no puede agregarse cantidad de producto igual a 0
 
     Escenario: CR5 - Cuando agrego una cantidad igual a 0 obtengo error
-      Dado el carrito con id 1 tiene el producto "Gaseosa" dado de alta
-      Y que tengo un carrito con id 1
+      Dado que tengo un carrito con id 1
       Cuando agrego 0 de "Gaseosa"
       Entonces entonces obtengo error
 
@@ -47,7 +45,6 @@ Característica: Carrito
   Regla: pueden agregarse productos válidos al carrito
 
     Escenario: CR6 - Cuando agrego una cantidad válida de un producto dado de alta se agrega correctamente
-      Dado el carrito con id 1 tiene el producto "Gaseosa" dado de alta
-      Y que tengo un carrito con id 1
+      Dado que tengo un carrito con id 1
       Cuando agrego 2 de "Gaseosa"
       Entonces me devuelve los productos del carrito
