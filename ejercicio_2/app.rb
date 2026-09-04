@@ -73,6 +73,10 @@ rescue PrecioInvalido
   { error: 'El precio no puede ser negativo' }.to_json
 end
 
+post '/carritos' do
+  logger.debug("POST /carritos: #{@params}")
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
