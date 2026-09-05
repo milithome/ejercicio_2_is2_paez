@@ -5,11 +5,13 @@ require_relative 'excepciones/precio_invalido'
 require_relative 'excepciones/producto_inexistente'
 require_relative 'excepciones/object_not_found'
 require_relative 'carrito'
+require_relative 'caja'
 require_relative 'excepciones/cantidad_invalida'
 class Sistema
   def initialize(repositorio_productos = nil, repositorio_carritos = nil)
     @repositorio_productos = repositorio_productos
     @repositorio_carritos = repositorio_carritos
+    @cobrador_caja = Caja.new
   end
 
   def crear_producto(nombre, precio)
