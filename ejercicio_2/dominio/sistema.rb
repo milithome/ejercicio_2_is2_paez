@@ -37,7 +37,8 @@ class Sistema
     carrito = @repositorio_carritos.find(id_carrito)
     raise ObjectNotFound unless carrito
 
-    raise @cobrador_caja.metodo_de_pago_valido(metodo_de_pago)
+    @cobrador_caja.metodo_de_pago_valido(metodo_de_pago)
+    @cobrador_caja.cobrar_carrito(carrito)
   end
 
   def reset

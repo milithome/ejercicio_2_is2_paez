@@ -3,6 +3,7 @@ require_relative '../dominio/producto'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
 require_relative '../dominio/excepciones/object_not_found'
+require_relative '../dominio/excepciones/carrito_vacio'
 require_relative 'support/repositorio_productos_fake'
 require_relative 'support/repositorio_carritos_fake'
 
