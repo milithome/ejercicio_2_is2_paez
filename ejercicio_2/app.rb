@@ -105,6 +105,11 @@ rescue ObjectNotFound
   {
     error: 'El id del carrito no puede ser menor o igual a 0'
   }.to_json
+rescue MetodoDePagoInvalido
+  status 400
+  {
+    error: 'El metodo de pago es invalido'
+  }.to_json
 end
 
 get '/openapi.json' do

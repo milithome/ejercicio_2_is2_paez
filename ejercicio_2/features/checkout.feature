@@ -36,7 +36,6 @@ Característica: Checkout
       Cuando pago el carrito 999 con "efectivo"
       Entonces entonces obtengo error
 
-  @wip
   Regla: no puede cobrarse sin indicar el método de pago
 
     Escenario: CO5 - El checkout sin método de pago obtiene error
