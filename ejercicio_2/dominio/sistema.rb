@@ -7,6 +7,7 @@ require_relative 'excepciones/object_not_found'
 require_relative 'carrito'
 require_relative 'caja'
 require_relative 'dos_por_uno'
+require_relative 'tarjeta'
 require_relative 'excepciones/cantidad_invalida'
 class Sistema
   def initialize(repositorio_productos = nil, repositorio_carritos = nil)
@@ -46,6 +47,7 @@ class Sistema
   def cargar_promo(nombre_promo, _producto_al_que_aplica, descuento_sobre_el_total)
     @id_promos += 1
     promo_cargada = DosPorUno.new(descuento_sobre_el_total, @id_promos) if nombre_promo == '2x1'
+    promo_cargada = Tarjeta.new(descuento_sobre_el_total, @id_promos) if nombre_promo == 'tarjeta'
     promo_cargada
   end
 
