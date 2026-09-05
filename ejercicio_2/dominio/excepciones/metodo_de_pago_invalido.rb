@@ -1,0 +1,1 @@
+class MetodoDePagoInvalido < StandardError; end

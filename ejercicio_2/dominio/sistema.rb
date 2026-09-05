@@ -33,9 +33,11 @@ class Sistema
     carrito.devolver_cantidad_de_items
   end
 
-  def checkout_carrito(id_carrito, _metodo_de_pago)
+  def checkout_carrito(id_carrito, metodo_de_pago)
     carrito = @repositorio_carritos.find(id_carrito)
     raise ObjectNotFound unless carrito
+
+    raise @cobrador_caja.metodo_de_pago_valido(metodo_de_pago)
   end
 
   def reset
