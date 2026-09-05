@@ -32,8 +32,8 @@ class Sistema
   end
 
   def reset
-    @repositorio_productos.delete_all
     @repositorio_carritos.delete_all
+    @repositorio_productos.delete_all
   end
 
   private

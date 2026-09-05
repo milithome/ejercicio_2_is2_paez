@@ -2,12 +2,16 @@ require 'integration_helper'
 require_relative '../../dominio/carrito'
 require_relative '../../dominio/producto'
 require_relative '../../persistencia/repositorio_carritos'
+require_relative '../../persistencia/repositorio_productos'
 
 describe RepositorioCarritos, :integration do
   it 'deberia guardar y recuperar un carrito con sus items' do
+    gaseosa = RepositorioProductos.new.save(Producto.new('Gaseosa', 10))
+    fideos = RepositorioProductos.new.save(Producto.new('Fideos', 8))
+
     carrito = Carrito.new(1)
-    carrito.agregar_producto(Producto.new('Gaseosa', 10), 2)
-    carrito.agregar_producto(Producto.new('Fideos', 8), 3)
+    carrito.agregar_producto(gaseosa, 2)
+    carrito.agregar_producto(fideos, 3)
     described_class.new.save(carrito)
 
     recuperado = described_class.new.find(1)
@@ -17,8 +21,9 @@ describe RepositorioCarritos, :integration do
   end
 
   it 'deberia crear un carrito en la base de datos si su id no existe' do
+    gaseosa = RepositorioProductos.new.save(Producto.new('Gaseosa', 10))
     carrito = Carrito.new(99)
-    carrito.agregar_producto(Producto.new('Gaseosa', 10), 2)
+    carrito.agregar_producto(gaseosa, 2)
     described_class.new.save(carrito)
 
     recuperado = described_class.new.find(99)
@@ -28,11 +33,14 @@ describe RepositorioCarritos, :integration do
 
   it 'deberia actualizar un carrito existente al agregar mas items' do
     repositorio = described_class.new
+    gaseosa = RepositorioProductos.new.save(Producto.new('Gaseosa', 10))
+    fideos = RepositorioProductos.new.save(Producto.new('Fideos', 8))
+
     carrito = Carrito.new(1)
-    carrito.agregar_producto(Producto.new('Gaseosa', 10), 2)
+    carrito.agregar_producto(gaseosa, 2)
     repositorio.save(carrito)
 
-    carrito.agregar_producto(Producto.new('Fideos', 8), 3)
+    carrito.agregar_producto(fideos, 3)
     repositorio.save(carrito)
 
     recuperado = repositorio.find(1)
