@@ -1,8 +1,10 @@
 require_relative 'excepciones/cantidad_invalida'
 class Carrito
-  attr_reader :productos
+  attr_reader :productos, :created_on, :updated_on
+  attr_accessor :id
 
-  def initialize
+  def initialize(id = nil)
+    @id = id
     @productos = []
   end
 
