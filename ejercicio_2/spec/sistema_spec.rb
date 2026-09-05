@@ -64,7 +64,7 @@ describe 'Sistema' do
       expect(cantidad_de_items).to eq(3)
     end
 
-    xit 'acumula productos de distinto tipo en un mismo carrito' do
+    it 'acumula productos de distinto tipo en un mismo carrito' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.crear_producto('Fideos', 8)
       sistema.agregar_al_carrito(1, 'Gaseosa', 2)
