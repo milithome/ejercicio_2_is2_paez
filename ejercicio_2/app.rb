@@ -75,19 +75,21 @@ end
 
 post '/carritos' do
   logger.debug("POST /carritos: #{@params}")
-  sistema.agregar_al_carrito(@params[:idCarrito],
-                             @params[:nombreProducto],
-                             @params[:cantidadProducto])
+  cantidad_items = sistema.agregar_al_carrito(@params[:idCarrito],
+                                              @params[:nombreProducto],
+                                              @params[:cantidadProducto])
+  status 200
+  { cantidad_de_items: cantidad_items }.to_json
 rescue ProductoInexistente
   status 400
   {
     error: 'El producto agregado no existe'
-  }
+  }.to_json
 rescue CantidadInvalida
   status 400
   {
     error: 'La cantidad no puede ser negativa o 0'
-  }
+  }.to_json
 end
 
 get '/openapi.json' do

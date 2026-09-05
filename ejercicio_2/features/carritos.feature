@@ -30,7 +30,6 @@ Característica: Carrito
       Cuando agrego 0 de "Gaseosa"
       Entonces entonces obtengo error
 
-  @wip
   Regla: pueden agregarse productos válidos al carrito
 
     Escenario: CR5 - Cuando agrego una cantidad válida de un producto dado de alta se agrega correctamente
