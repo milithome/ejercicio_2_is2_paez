@@ -16,3 +16,9 @@ Entonces('obtengo la cantidad de items del carrito') do
   expect(@response.status).to eq(200)
   expect(json_response['cantidad_de_items']).not_to be_nil
 end
+
+Entonces('la cantidad de items del carrito es {int}') do |cantidad|
+  json_response = JSON.parse(@response.body)
+  expect(@response.status).to eq(200)
+  expect(json_response['cantidad_de_items']).to eq(cantidad)
+end
