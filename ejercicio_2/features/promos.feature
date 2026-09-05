@@ -4,13 +4,11 @@ Característica: Promos
 
   Regla: pueden darse de alta promos válidas
 
-
     Escenario: P1 - Dar de alta una promo 2x1 queda creada
       Dado el producto "Gaseosa" que cuesta 10
       Cuando la promo DosPorUno para el producto "Gaseosa"
       Entonces la promo queda creada
 
-    @wip
     Escenario: P2 - Dar de alta una promo tarjeta queda creada
       Dado el producto "Gaseosa" que cuesta 10
       Cuando la promo Tarjeta para el producto "Gaseosa" con 70 %
