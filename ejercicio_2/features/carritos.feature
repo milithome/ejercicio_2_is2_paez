@@ -48,3 +48,12 @@ Característica: Carrito
       Cuando agrego 2 de "Gaseosa"
       Cuando agrego 3 de "Fideos"
       Entonces la cantidad de items del carrito es 5
+
+  @wip
+  Regla: no puede crearse un carrito con id menor o igual a 0
+
+    Escenario: CR7 - Cuando intento agregar un producto a un carrito con id 0 obtengo error
+      Dado el producto "Gaseosa" que cuesta 10
+      Dado que tengo un carrito con id 0
+      Cuando agrego 2 de "Gaseosa"
+      Entonces entonces obtengo error
