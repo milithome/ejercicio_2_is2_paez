@@ -72,6 +72,11 @@ describe 'Sistema' do
       expect(cantidad_de_items).to eq(5)
     end
   end
+  describe '#checkout' do
+    xit 'lanza IdInvalido si el carrito no existe' do
+      expect { sistema.checkout_carrito(999, 'efectivo') }.to raise_error(IdInvalido)
+    end
+  end
 
   describe '#reset' do
     it 'limpia productos' do

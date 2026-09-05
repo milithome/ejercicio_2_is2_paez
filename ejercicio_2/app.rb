@@ -97,6 +97,10 @@ rescue IdInvalido
   }.to_json
 end
 
+post '/pagos' do
+  logger.debug("POST /pagos: #{@params}")
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
