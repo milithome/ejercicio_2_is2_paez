@@ -99,6 +99,10 @@ describe 'Sistema' do
     end
   end
 
+  describe '#promos' do
+
+  end
+
   describe '#reset' do
     it 'limpia productos' do
       sistema.crear_producto('Gaseosa', 10)
