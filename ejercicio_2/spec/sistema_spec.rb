@@ -51,6 +51,11 @@ describe 'Sistema' do
       expect { sistema.agregar_al_carrito(1, 'Gaseosa', 0) }.to raise_error(CantidadInvalida)
     end
 
+    xit 'lanza IdInvalido si el id del carrito es menor o igual a 0' do
+      sistema.crear_producto('Gaseosa', 10)
+      expect { sistema.agregar_al_carrito(0, 'Gaseosa', 2) }.to raise_error(IdInvalido)
+    end
+
     it 'devuelve la cantidad de items en el carrito' do
       sistema.crear_producto('Gaseosa', 10)
       cantidad_de_items = sistema.agregar_al_carrito(1, 'Gaseosa', 3)
