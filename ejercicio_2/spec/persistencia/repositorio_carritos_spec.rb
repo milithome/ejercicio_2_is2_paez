@@ -47,6 +47,17 @@ describe RepositorioCarritos, :integration do
     expect(recuperado.devolver_cantidad_de_items).to eq(5)
   end
 
+  it 'no usa el id del carrito como clave primaria en la base de datos' do
+    gaseosa = RepositorioProductos.new.save(Producto.new('Gaseosa', 10))
+    carrito = Carrito.new(3000)
+    carrito.agregar_producto(gaseosa, 2)
+    described_class.new.save(carrito)
+
+    fila = DB[:carritos].where(id_carrito: 3000).first
+    expect(fila[:id]).not_to eq(3000)
+    expect(fila[:id_carrito]).to eq(3000)
+  end
+
   it 'no deberia poder crear un carrito con id menor o igual a 0' do
     expect { Carrito.new(0) }.to raise_error(IdInvalido)
     expect { Carrito.new(-1) }.to raise_error(IdInvalido)
