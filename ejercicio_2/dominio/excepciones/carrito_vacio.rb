@@ -1,0 +1,1 @@
+class CarritoVacio < StandardError; end
