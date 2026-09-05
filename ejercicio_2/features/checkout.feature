@@ -44,7 +44,6 @@ Característica: Checkout
       Y intento pagar sin método de pago
       Entonces entonces obtengo error
 
-  @wip
   Regla: solo pueden usarse métodos de pago válidos
 
     Escenario: CO6 - El checkout con un método de pago inválido obtiene error
