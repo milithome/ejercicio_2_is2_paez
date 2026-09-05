@@ -22,7 +22,6 @@ Característica: Checkout
       Y pago con "tarjeta"
       Entonces el monto a pagar es 20.0
 
-  @wip
   Regla: no puede cobrarse un carrito vacío
 
     Escenario: CO3 - El checkout de un carrito sin productos obtiene error
