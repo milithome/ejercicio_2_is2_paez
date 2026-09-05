@@ -38,4 +38,9 @@ describe RepositorioCarritos, :integration do
     recuperado = repositorio.find(1)
     expect(recuperado.devolver_cantidad_de_items).to eq(5)
   end
+
+  xit 'no deberia poder crear un carrito con id menor o igual a 0' do
+    expect { Carrito.new(0) }.to raise_error(IdInvalido)
+    expect { Carrito.new(-1) }.to raise_error(IdInvalido)
+  end
 end
