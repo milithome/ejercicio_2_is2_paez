@@ -37,3 +37,14 @@ Característica: Carrito
       Dado que tengo un carrito con id 1
       Cuando agrego 2 de "Gaseosa"
       Entonces obtengo la cantidad de items del carrito
+
+  @wip
+  Regla: pueden agregarse mas de un tipo de producto valido al carrito
+
+    Escenario: CR6 - Cuando agrego distintos tipos de productos se acumulan sus cantidades en el carrito
+      Dado el producto "Gaseosa" que cuesta 10
+      Dado el producto "Fideos" que cuesta 8
+      Dado que tengo un carrito con id 1
+      Cuando agrego 2 de "Gaseosa"
+      Cuando agrego 3 de "Fideos"
+      Entonces la cantidad de items del carrito es 5
