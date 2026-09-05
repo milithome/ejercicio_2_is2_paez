@@ -13,7 +13,6 @@ Característica: Checkout
       Y pago con "efectivo"
       Entonces el monto a pagar es 20.0
 
-  @wip
   Regla: el método de pago no altera el monto si no hay promos
 
     Escenario: CO2 - Sin promos, pagar con tarjeta o efectivo da el mismo monto
