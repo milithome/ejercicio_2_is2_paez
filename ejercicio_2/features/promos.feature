@@ -40,5 +40,5 @@ Característica: Promos
     @wip
     Escenario: P6 - Dar de alta una promo que no es 2x1, tarjeta ni finde obtiene error
       Dado el producto "Gaseosa" que cuesta 10
-      Cuando doy de alta la promo "otra" para el producto "Gaseosa"
+      Cuando doy de alta la promo "Efectivo" para el producto "Gaseosa"
       Entonces entonces obtengo error
