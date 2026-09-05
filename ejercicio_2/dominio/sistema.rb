@@ -1,12 +1,15 @@
 require_relative '../persistencia/repositorio_productos'
+require_relative '../persistencia/repositorio_carritos'
 require_relative 'excepciones/producto_duplicado'
 require_relative 'excepciones/precio_invalido'
 require_relative 'excepciones/producto_inexistente'
+require_relative 'excepciones/object_not_found'
 require_relative 'carrito'
 require_relative 'excepciones/cantidad_invalida'
 class Sistema
-  def initialize(repositorio_productos = nil)
+  def initialize(repositorio_productos = nil, repositorio_carritos = nil)
     @repositorio_productos = repositorio_productos
+    @repositorio_carritos = repositorio_carritos
   end
 
   def crear_producto(nombre, precio)
@@ -22,12 +25,22 @@ class Sistema
     producto = @repositorio_productos.find_by_nombre(nombre_producto)
     raise ProductoInexistente unless producto
 
-    carrito = Carrito.new(id_carrito)
+    carrito = buscar_o_crear_carrito(id_carrito)
     carrito.agregar_producto(producto, cantidad_producto)
+    @repositorio_carritos.save(carrito)
     carrito.devolver_cantidad_de_items
   end
 
   def reset
     @repositorio_productos.delete_all
+    @repositorio_carritos.delete_all
+  end
+
+  private
+
+  def buscar_o_crear_carrito(id_carrito)
+    @repositorio_carritos.find(id_carrito)
+  rescue ObjectNotFound
+    Carrito.new(id_carrito)
   end
 end

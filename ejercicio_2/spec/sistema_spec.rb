@@ -3,10 +3,12 @@ require_relative '../dominio/producto'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
 require_relative 'support/repositorio_productos_fake'
+require_relative 'support/repositorio_carritos_fake'
 
 describe 'Sistema' do
   let(:repositorio_productos) { RepositorioProductosFake.new }
-  let(:sistema) { Sistema.new(repositorio_productos) }
+  let(:repositorio_carritos) { RepositorioCarritosFake.new }
+  let(:sistema) { Sistema.new(repositorio_productos, repositorio_carritos) }
 
   describe '#crear_producto' do
     it 'crea y guarda un producto cuando el nombre no existe todavia' do
@@ -60,6 +62,14 @@ describe 'Sistema' do
       sistema.crear_producto('Gaseosa', 10)
       cantidad_de_items = sistema.agregar_al_carrito(1, 'Gaseosa', 3)
       expect(cantidad_de_items).to eq(3)
+    end
+
+    xit 'acumula productos de distinto tipo en un mismo carrito' do
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.crear_producto('Fideos', 8)
+      sistema.agregar_al_carrito(1, 'Gaseosa', 2)
+      cantidad_de_items = sistema.agregar_al_carrito(1, 'Fideos', 3)
+      expect(cantidad_de_items).to eq(5)
     end
   end
 

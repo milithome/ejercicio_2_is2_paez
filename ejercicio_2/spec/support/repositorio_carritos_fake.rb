@@ -1,4 +1,4 @@
-require_relative '../dominio/excepciones/object_not_found'
+require_relative '../../dominio/excepciones/object_not_found'
 
 class RepositorioCarritosFake
   def initialize
