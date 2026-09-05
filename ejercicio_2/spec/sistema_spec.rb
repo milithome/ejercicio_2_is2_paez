@@ -108,7 +108,7 @@ describe 'Sistema' do
       expect(promo.id).to eq(1)
     end
 
-    xit 'dar de alta una promo tarjeta queda creada' do
+    it 'dar de alta una promo tarjeta queda creada' do
       sistema.crear_producto('Gaseosa', 10)
       promo = sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
       expect(promo).to eq(Tarjeta.new(70))
