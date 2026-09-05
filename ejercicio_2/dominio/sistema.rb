@@ -6,6 +6,7 @@ require_relative 'excepciones/producto_inexistente'
 require_relative 'excepciones/object_not_found'
 require_relative 'carrito'
 require_relative 'caja'
+require_relative 'dos_por_uno'
 require_relative 'excepciones/cantidad_invalida'
 class Sistema
   def initialize(repositorio_productos = nil, repositorio_carritos = nil)
@@ -41,7 +42,9 @@ class Sistema
     @cobrador_caja.cobrar_carrito(carrito)
   end
 
-  def crear_promo(nombre_promo, producto_al_que_aplica, descuento_sobre_el_total) end
+  def crear_promo(nombre_promo, _producto_al_que_aplica, descuento_sobre_el_total)
+    DosPorUno.new(descuento_sobre_el_total) if nombre_promo == 'DosPorUno'
+  end
 
   def reset
     @repositorio_carritos.delete_all
