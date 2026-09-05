@@ -2,7 +2,6 @@
 
 Característica: Checkout
 
-  @wip
   Regla: se cobra la suma de precio por cantidad de los productos del carrito
 
     Escenario: CO1 - Un carrito con productos sin promos cobra la suma de los precios
