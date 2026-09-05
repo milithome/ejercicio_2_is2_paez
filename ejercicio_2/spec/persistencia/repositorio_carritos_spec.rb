@@ -1,0 +1,18 @@
+require 'integration_helper'
+require_relative '../../dominio/carrito'
+require_relative '../../dominio/producto'
+require_relative '../../persistencia/repositorio_carritos'
+
+describe RepositorioCarritos, :integration do
+  xit 'deberia guardar y recuperar un carrito con sus items' do
+    carrito = Carrito.new(1)
+    carrito.agregar_producto(Producto.new('Gaseosa', 10), 2)
+    carrito.agregar_producto(Producto.new('Fideos', 8), 3)
+    described_class.new.save(carrito)
+
+    recuperado = described_class.new.find(1)
+    expect(recuperado.id).to eq(1)
+    expect(recuperado.productos.size).to eq(2)
+    expect(recuperado.devolver_cantidad_de_items).to eq(5)
+  end
+end
