@@ -100,7 +100,11 @@ describe 'Sistema' do
   end
 
   describe '#promos' do
-
+    xit 'dar de alta una promo 2x1 queda creada' do
+      sistema.crear_producto('Gaseosa', 10)
+      promo = sistema.crear_promo('DosPorUno', 'Gaseosa')
+      expect(promo).to eq(DosPorUno)
+    end
   end
 
   describe '#reset' do
