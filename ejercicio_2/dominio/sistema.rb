@@ -24,7 +24,7 @@ class Sistema
 
     carrito = Carrito.new
     carrito.agregar_producto(producto, cantidad_producto)
-    carrito
+    carrito.devolver_cantidad_de_items
   end
 
   def reset
