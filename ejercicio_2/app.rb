@@ -99,7 +99,9 @@ end
 
 post '/pagos' do
   logger.debug("POST /pagos: #{@params}")
-  sistema.checkout_carrito(@params[:carrito], @params[:metodo_de_pago])
+  monto_a_pagar = sistema.checkout_carrito(@params[:carrito], @params[:metodo_de_pago])
+  status 201
+  { monto_a_pagar: monto_a_pagar }.to_json
 rescue ObjectNotFound
   status 400
   {
