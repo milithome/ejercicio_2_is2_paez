@@ -99,6 +99,12 @@ end
 
 post '/pagos' do
   logger.debug("POST /pagos: #{@params}")
+  sistema.checkout_carrito(@params[:carrito], @params[:metodo_de_pago])
+rescue ObjectNotFound
+  status 400
+  {
+    error: 'El id del carrito no puede ser menor o igual a 0'
+  }.to_json
 end
 
 get '/openapi.json' do

@@ -30,7 +30,6 @@ Característica: Checkout
       Cuando pago con "efectivo"
       Entonces entonces obtengo error
 
-  @wip
   Regla: no puede cobrarse un carrito que no existe
 
     Escenario: CO4 - El checkout de un carrito inexistente obtiene error
