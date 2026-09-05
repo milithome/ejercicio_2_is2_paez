@@ -91,7 +91,7 @@ describe 'Sistema' do
       expect { sistema.checkout_carrito(1, 'efectivo') }.to raise_error(CarritoVacio)
     end
 
-    xit 'lanza CarritoVacio si no hay productos que cobrar' do
+    it 'el método de pago no altera el monto si no hay promos' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.agregar_al_carrito(1, 'Gaseosa', 2)
       monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
