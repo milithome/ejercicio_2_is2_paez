@@ -16,6 +16,16 @@ describe RepositorioCarritos, :integration do
     expect(recuperado.devolver_cantidad_de_items).to eq(5)
   end
 
+  it 'deberia crear un carrito en la base de datos si su id no existe' do
+    carrito = Carrito.new(99)
+    carrito.agregar_producto(Producto.new('Gaseosa', 10), 2)
+    described_class.new.save(carrito)
+
+    recuperado = described_class.new.find(99)
+    expect(recuperado.id).to eq(99)
+    expect(recuperado.productos.size).to eq(1)
+  end
+
   it 'deberia actualizar un carrito existente al agregar mas items' do
     repositorio = described_class.new
     carrito = Carrito.new(1)
