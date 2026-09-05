@@ -110,6 +110,11 @@ rescue MetodoDePagoInvalido
   {
     error: 'El metodo de pago es invalido'
   }.to_json
+rescue CarritoVacio
+  status 400
+  {
+    error: 'El carrito no tiene items que cobrar'
+  }.to_json
 end
 
 get '/openapi.json' do

@@ -27,7 +27,7 @@ Característica: Checkout
 
     Escenario: CO3 - El checkout de un carrito sin productos obtiene error
       Dado que tengo un carrito con id 1
-      Cuando pago con "efectivo"
+      Cuando intento pagar con "efectivo"
       Entonces entonces obtengo error
 
   Regla: no puede cobrarse un carrito que no existe
