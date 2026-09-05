@@ -41,6 +41,8 @@ class Sistema
     @cobrador_caja.cobrar_carrito(carrito)
   end
 
+  def crear_promo(nombre_promo, producto_al_que_aplica, descuento_sobre_el_total) end
+
   def reset
     @repositorio_carritos.delete_all
     @repositorio_productos.delete_all
