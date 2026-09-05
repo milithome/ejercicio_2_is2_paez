@@ -83,6 +83,11 @@ describe 'Sistema' do
       sistema.agregar_al_carrito(1, 'Gaseosa', 1)
       expect { sistema.checkout_carrito(1, '') }.to raise_error(MetodoDePagoInvalido)
     end
+
+    xit 'lanza CarritoVacio si no hay productos que cobrar' do
+      sistema.buscar_o_crear_carrito(1)
+      expect { sistema.checkout_carrito(1, 'efectivo') }.to raise_error(CarritoVacio)
+    end
   end
 
   describe '#reset' do
