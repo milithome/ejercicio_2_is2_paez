@@ -38,6 +38,14 @@ Entonces('la promo queda creada') do
   expect(json['id']).not_to be_nil
 end
 
+Cuando('doy de alta la promo {string} para el producto {string}') do |promo, producto|
+  @request = {
+    "nombre": promo,
+    "producto": producto
+  }
+  @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
+end
+
 Cuando('es {string}') do |fecha|
   @request = {
     "fecha": fecha.to_s
