@@ -121,6 +121,7 @@ end
 
 post '/promos' do
   logger.debug("POST /promos: #{@params}")
+  sistema.cargar_promo(@params[:nombre], @params[:producto], @params[:descuento])
 end
 
 get '/openapi.json' do
