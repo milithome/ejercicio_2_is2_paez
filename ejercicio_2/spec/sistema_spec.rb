@@ -108,6 +108,13 @@ describe 'Sistema' do
       expect(promo.id).to eq(1)
     end
 
+    xit 'dar de alta una promo tarjeta queda creada' do
+      sistema.crear_producto('Gaseosa', 10)
+      promo = sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
+      expect(promo).to eq(Tarjeta.new(70))
+      expect(promo.id).to eq(1)
+    end
+
     xit 'lanza PromocionNoVigente al crear promo que no sea 2x1, Tarjeta o Fin de semana' do
       sistema.crear_producto('Gaseosa', 10)
       expect { sistema.cargar_promo('Efectivo', 'Gaseosa', 50) }.to raise_error(PromocionNoVigente)
