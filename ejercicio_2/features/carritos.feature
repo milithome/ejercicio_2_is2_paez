@@ -34,6 +34,7 @@ Característica: Carrito
   Regla: pueden agregarse productos válidos al carrito
 
     Escenario: CR5 - Cuando agrego una cantidad válida de un producto dado de alta se agrega correctamente
+      Dado el producto "Gaseosa" que cuesta 10
       Dado que tengo un carrito con id 1
       Cuando agrego 2 de "Gaseosa"
       Entonces obtengo la cantidad de items del carrito
