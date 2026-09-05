@@ -4,7 +4,7 @@ require_relative '../../dominio/producto'
 require_relative '../../persistencia/repositorio_carritos'
 
 describe RepositorioCarritos, :integration do
-  xit 'deberia guardar y recuperar un carrito con sus items' do
+  it 'deberia guardar y recuperar un carrito con sus items' do
     carrito = Carrito.new(1)
     carrito.agregar_producto(Producto.new('Gaseosa', 10), 2)
     carrito.agregar_producto(Producto.new('Fideos', 8), 3)

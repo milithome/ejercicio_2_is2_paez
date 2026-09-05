@@ -1,6 +1,7 @@
 # rubocop:disable all
 require 'spec_helper'
 require_relative '../config/configuration'
+require_relative '../persistencia/repositorio_productos'
 
 RSpec.configure do |config|
   config.before :suite do

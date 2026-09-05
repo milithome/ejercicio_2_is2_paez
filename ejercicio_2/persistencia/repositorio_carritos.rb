@@ -25,16 +25,18 @@ class RepositorioCarritos < AbstractRepository
 
   def changeset(a_carrito)
     {
-      items: a_carrito.productos.map do |item|
-        {
-          producto: {
-            nombre: item[:producto].nombre,
-            precio: item[:producto].precio,
-            id: item[:producto].id
-          },
-          cantidad: item[:cantidad]
-        }
-      end
+      items: Sequel.pg_json(
+        a_carrito.productos.map do |item|
+          {
+            producto: {
+              nombre: item[:producto].nombre,
+              precio: item[:producto].precio,
+              id: item[:producto].id
+            },
+            cantidad: item[:cantidad]
+          }
+        end
+      )
     }
   end
 end
