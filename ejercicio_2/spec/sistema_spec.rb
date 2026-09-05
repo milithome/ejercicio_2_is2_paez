@@ -1,4 +1,5 @@
 require_relative '../dominio/sistema'
+require_relative '../dominio/carrito'
 require_relative '../dominio/producto'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
@@ -85,8 +86,8 @@ describe 'Sistema' do
       expect { sistema.checkout_carrito(1, '') }.to raise_error(MetodoDePagoInvalido)
     end
 
-    xit 'lanza CarritoVacio si no hay productos que cobrar' do
-      sistema.buscar_o_crear_carrito(1)
+    it 'lanza CarritoVacio si no hay productos que cobrar' do
+      repositorio_carritos.save(Carrito.new(1))
       expect { sistema.checkout_carrito(1, 'efectivo') }.to raise_error(CarritoVacio)
     end
   end
