@@ -1,5 +1,3 @@
-CARRITO = 1
-
 Dado('el producto {string} que cuesta {int}') do |producto, precio|
   @request = {
     "nombre": producto,
@@ -49,18 +47,4 @@ Cuando('compro {int} unidad(es) del producto {string}') do |cantidad, producto|
   }
   @response = Faraday.post(CART_URL, @request.to_json, 'Content-Type' => 'application/json')
   expect(@response.status).to eq(200)
-end
-
-Y('pago con {string}') do |payment_mode|
-  @request = {
-    "metodo_de_pago": payment_mode,
-    "carrito": CARRITO
-  }
-  @response = Faraday.post(PAY_URL, @request.to_json, 'Content-Type' => 'application/json')
-  expect(@response.status).to eq(201)
-end
-
-Entonces('el monto a pagar es {float}') do |amount_to_pay|
-  json_response = JSON.parse(@response.body)
-  expect(json_response['monto_a_pagar']).to eq(amount_to_pay)
 end
