@@ -90,6 +90,13 @@ describe 'Sistema' do
       repositorio_carritos.save(Carrito.new(1))
       expect { sistema.checkout_carrito(1, 'efectivo') }.to raise_error(CarritoVacio)
     end
+
+    xit 'lanza CarritoVacio si no hay productos que cobrar' do
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.agregar_al_carrito(1, 'Gaseosa', 2)
+      monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
+      expect(monto_a_pagar).to eq(20.0)
+    end
   end
 
   describe '#reset' do
