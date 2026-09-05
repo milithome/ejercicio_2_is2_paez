@@ -38,7 +38,6 @@ Característica: Carrito
       Cuando agrego 2 de "Gaseosa"
       Entonces obtengo la cantidad de items del carrito
 
-  @wip
   Regla: pueden agregarse mas de un tipo de producto valido al carrito
 
     Escenario: CR6 - Cuando agrego distintos tipos de productos se acumulan sus cantidades en el carrito
