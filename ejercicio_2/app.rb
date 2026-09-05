@@ -90,6 +90,11 @@ rescue CantidadInvalida
   {
     error: 'La cantidad no puede ser negativa o 0'
   }.to_json
+rescue IdInvalido
+  status 400
+  {
+    error: 'El id del carrito no puede ser menor o igual a 0'
+  }.to_json
 end
 
 get '/openapi.json' do
