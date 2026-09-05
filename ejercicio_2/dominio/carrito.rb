@@ -11,4 +11,8 @@ class Carrito
 
     @productos << { producto: producto, cantidad: cantidad }
   end
+
+  def devolver_cantidad_de_items
+    @productos.sum { |item| item[:cantidad] }
+  end
 end

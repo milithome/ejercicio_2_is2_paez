@@ -51,7 +51,7 @@ describe 'Sistema' do
       expect { sistema.agregar_al_carrito(1, 'Gaseosa', 0) }.to raise_error(CantidadInvalida)
     end
 
-    xit 'devuelve la cantidad de items en el carrito' do
+    it 'devuelve la cantidad de items en el carrito' do
       sistema.crear_producto('Gaseosa', 10)
       carrito = sistema.agregar_al_carrito(1, 'Gaseosa', 3)
       cantidad_de_items = carrito.devolver_cantidad_de_items
