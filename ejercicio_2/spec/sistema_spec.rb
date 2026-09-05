@@ -106,7 +106,7 @@ describe 'Sistema' do
       expect(promo).to eq(DosPorUno)
     end
 
-    xit 'lanza PromocionNoVigente si se intenta crear promo que no sea 2x1, Tarjeta o Fin de semana' do
+    xit 'lanza PromocionNoVigente al crear promo que no sea 2x1, Tarjeta o Fin de semana' do
       sistema.crear_producto('Gaseosa', 10)
       expect { sistema.crear_promo('Efectivo', 'Gaseosa', 50) }.to raise_error(PromocionNoVigente)
     end
