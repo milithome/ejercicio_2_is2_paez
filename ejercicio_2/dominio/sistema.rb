@@ -13,6 +13,7 @@ class Sistema
     @repositorio_productos = repositorio_productos
     @repositorio_carritos = repositorio_carritos
     @cobrador_caja = Caja.new
+    @id_promos = 0
   end
 
   def crear_producto(nombre, precio)
@@ -43,7 +44,9 @@ class Sistema
   end
 
   def cargar_promo(nombre_promo, _producto_al_que_aplica, descuento_sobre_el_total)
-    DosPorUno.new(descuento_sobre_el_total) if nombre_promo == 'DosPorUno'
+    @id_promos += 1
+    promo_cargada = DosPorUno.new(descuento_sobre_el_total, @id_promos) if nombre_promo == '2x1'
+    promo_cargada
   end
 
   def reset

@@ -103,8 +103,9 @@ describe 'Sistema' do
   describe '#promos' do
     it 'dar de alta una promo 2x1 queda creada' do
       sistema.crear_producto('Gaseosa', 10)
-      promo = sistema.cargar_promo('DosPorUno', 'Gaseosa', 50)
+      promo = sistema.cargar_promo('2x1', 'Gaseosa', 50)
       expect(promo).to eq(DosPorUno.new(50))
+      expect(promo.id).to eq(1)
     end
 
     xit 'lanza PromocionNoVigente al crear promo que no sea 2x1, Tarjeta o Fin de semana' do

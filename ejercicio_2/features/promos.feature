@@ -4,7 +4,7 @@ Característica: Promos
 
   Regla: pueden darse de alta promos válidas
 
-    @wip
+
     Escenario: P1 - Dar de alta una promo 2x1 queda creada
       Dado el producto "Gaseosa" que cuesta 10
       Cuando la promo DosPorUno para el producto "Gaseosa"

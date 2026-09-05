@@ -35,7 +35,7 @@ end
 Entonces('la promo queda creada') do
   json = JSON.parse(@response.body)
   expect(@response.status).to eq(201)
-  expect(json['id']).not_to be_nil
+  expect(json['id_promo']).not_to be_nil
 end
 
 Cuando('doy de alta la promo {string} para el producto {string}') do |promo, producto|
