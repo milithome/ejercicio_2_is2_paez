@@ -2,6 +2,7 @@ require_relative '../dominio/sistema'
 require_relative '../dominio/producto'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
+require_relative '../dominio/excepciones/object_not_found'
 require_relative 'support/repositorio_productos_fake'
 require_relative 'support/repositorio_carritos_fake'
 
@@ -73,8 +74,8 @@ describe 'Sistema' do
     end
   end
   describe '#checkout' do
-    xit 'lanza IdInvalido si el carrito no existe' do
-      expect { sistema.checkout_carrito(999, 'efectivo') }.to raise_error(IdInvalido)
+    it 'lanza IdInvalido si el carrito no existe' do
+      expect { sistema.checkout_carrito(999, 'efectivo') }.to raise_error(ObjectNotFound)
     end
   end
 
