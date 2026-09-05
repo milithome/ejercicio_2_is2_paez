@@ -119,6 +119,10 @@ rescue CarritoVacio
   }.to_json
 end
 
+post '/promos' do
+  logger.debug("POST /promos: #{@params}")
+end
+
 get '/openapi.json' do
   status 200
   send_file File.join(__dir__, FILEPATH_RELATIVO_OPENAPI)
