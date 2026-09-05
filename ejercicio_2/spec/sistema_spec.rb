@@ -77,6 +77,12 @@ describe 'Sistema' do
     it 'lanza IdInvalido si el carrito no existe' do
       expect { sistema.checkout_carrito(999, 'efectivo') }.to raise_error(ObjectNotFound)
     end
+
+    xit 'lanza MetodoDePagoInvalido si el metodo de pago no existe o es vacio' do
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.agregar_al_carrito(1, 'Gaseosa', 1)
+      expect { sistema.checkout_carrito(1, '') }.to raise_error(MetodoDePagoInvalido)
+    end
   end
 
   describe '#reset' do
