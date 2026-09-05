@@ -1,0 +1,2 @@
+class IdInvalido < StandardError
+end
