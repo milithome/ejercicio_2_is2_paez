@@ -18,11 +18,11 @@ class Sistema
     producto
   end
 
-  def agregar_al_carrito(_id_carrito, nombre_producto, cantidad_producto)
+  def agregar_al_carrito(id_carrito, nombre_producto, cantidad_producto)
     producto = @repositorio_productos.find_by_nombre(nombre_producto)
     raise ProductoInexistente unless producto
 
-    carrito = Carrito.new
+    carrito = Carrito.new(id_carrito)
     carrito.agregar_producto(producto, cantidad_producto)
     carrito.devolver_cantidad_de_items
   end
