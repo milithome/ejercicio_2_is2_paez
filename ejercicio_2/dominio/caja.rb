@@ -8,7 +8,7 @@ class Caja
   def cobrar_carrito(carrito)
     raise CarritoVacio if carrito.productos.empty?
 
-    carrito
+    carrito.productos.sum { |item| item[:producto].precio * item[:cantidad] }
   end
 
   def metodo_de_pago_valido(metodo_de_pago)
