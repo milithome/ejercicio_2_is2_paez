@@ -1,5 +1,5 @@
 class ObjectNotFound < StandardError
-  def initialize(model_class, id)
-    super("#{model_class} con id #{id} no fue encontrado")
+  def initialize(class_name, id)
+    super("No se encontró el objeto de clase #{class_name} con id #{id}")
   end
 end
