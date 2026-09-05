@@ -1,6 +1,7 @@
 require_relative '../dominio/sistema'
 require_relative '../dominio/carrito'
 require_relative '../dominio/producto'
+require_relative '../dominio/dos_por_uno'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
 require_relative '../dominio/excepciones/object_not_found'
@@ -102,13 +103,13 @@ describe 'Sistema' do
   describe '#promos' do
     it 'dar de alta una promo 2x1 queda creada' do
       sistema.crear_producto('Gaseosa', 10)
-      promo = sistema.crear_promo('DosPorUno', 'Gaseosa', 50)
+      promo = sistema.cargar_promo('DosPorUno', 'Gaseosa', 50)
       expect(promo).to eq(DosPorUno.new(50))
     end
 
     xit 'lanza PromocionNoVigente al crear promo que no sea 2x1, Tarjeta o Fin de semana' do
       sistema.crear_producto('Gaseosa', 10)
-      expect { sistema.crear_promo('Efectivo', 'Gaseosa', 50) }.to raise_error(PromocionNoVigente)
+      expect { sistema.cargar_promo('Efectivo', 'Gaseosa', 50) }.to raise_error(PromocionNoVigente)
     end
   end
 

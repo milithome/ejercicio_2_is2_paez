@@ -42,7 +42,7 @@ class Sistema
     @cobrador_caja.cobrar_carrito(carrito)
   end
 
-  def crear_promo(nombre_promo, _producto_al_que_aplica, descuento_sobre_el_total)
+  def cargar_promo(nombre_promo, _producto_al_que_aplica, descuento_sobre_el_total)
     DosPorUno.new(descuento_sobre_el_total) if nombre_promo == 'DosPorUno'
   end
 
