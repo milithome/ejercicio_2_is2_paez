@@ -34,7 +34,7 @@ Escenario: E4 - La Promo aplica independiente del modo de pago
   Y pago con "tarjeta"
   Entonces el monto a pagar es 10.0
 
-@wip
+
 Escenario: E5 - La Promo aplica solamente sobre los producto de la promo
   Dado la promo DosPorUno para el producto "Gaseosa"
   Cuando compro 2 unidades del producto "Gaseosa"
