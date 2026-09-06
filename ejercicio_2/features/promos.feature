@@ -20,14 +20,13 @@ Característica: Promos
       Entonces la promo queda creada
 
   Regla: no puede crearse una promo sobre un producto no dado de alta
-    @wip
+
     Escenario: P4 - Dar de alta una promo de un producto inexistente obtiene error
       Cuando la promo DosPorUno para el producto "CosaInexistente"
       Entonces entonces obtengo error
 
   Regla: una promo dada de alta persiste
 
-    @wip
     Escenario: P5 - Dar de alta la misma promo sobre el mismo producto obtiene error
       Dado el producto "Gaseosa" que cuesta 10
       Cuando la promo Tarjeta para el producto "Gaseosa" con 70 %
