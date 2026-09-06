@@ -224,7 +224,7 @@ describe 'Sistema' do
     end
 
     describe '#colision_promos' do
-      xit 'tengo promo tarjetas y 2x1 y pago con efectivo aplica 2x1' do
+      it 'tengo promo tarjetas y 2x1 y pago con efectivo aplica 2x1' do
         sistema.crear_producto('Gaseosa', 10)
         sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
         sistema.cargar_promo('2x1', 'Gaseosa', 50)
