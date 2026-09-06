@@ -242,7 +242,7 @@ describe 'Sistema' do
         expect(monto_a_pagar).to eq(9.0)
       end
 
-      xit 'tengo promo 2x1 y tarjeta y pago con tarjeta aplica 2x1' do
+      it 'tengo promo 2x1 y tarjeta y pago con tarjeta aplica 2x1' do
         sistema.crear_producto('Gaseosa', 10)
         sistema.cargar_promo('2x1', 'Gaseosa', 50)
         sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
