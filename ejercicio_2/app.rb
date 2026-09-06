@@ -18,11 +18,18 @@ configure do
   set :default_content_type, :json
   set :environment, ENV['APP_MODE'].to_sym
   set :views, File.join(__dir__, CARPETA_VISTAS)
+  proveedor_de_fecha = if ENV['APP_MODE'] == 'test'
+                         ProveedorDeFechaMock.new
+                       else
+                         ProveedorDeFecha.new
+                       end
+  set :proveedor_de_fecha, proveedor_de_fecha
   set :sistema,
       Sistema.new(
         RepositorioProductos.new,
         RepositorioCarritos.new,
-        RepositorioPromos.new
+        RepositorioPromos.new,
+        proveedor_de_fecha
       )
   customer_logger.info('Iniciando sistema...')
 end
@@ -62,6 +69,12 @@ end
 post '/reset' do
   logger.debug('POST /reset')
   sistema.reset
+  status 200
+end
+
+post '/date' do
+  logger.debug("POST /date: #{@params}")
+  settings.proveedor_de_fecha.configurar_fecha(@params[:fecha])
   status 200
 end
 
