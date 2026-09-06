@@ -46,10 +46,16 @@ class Sistema
     @cobrador_caja.cobrar_carrito(carrito)
   end
 
-  def cargar_promo(nombre_promo, _producto_al_que_aplica, descuento_sobre_el_total)
+  def cargar_promo(nombre_promo, producto_al_que_aplica, descuento_sobre_el_total)
+    raise PromoYaCargada if @repositorio_promos.find_por_nombre_y_producto(nombre_promo,
+                                                                           producto_al_que_aplica)
+
     @id_promos += 1
     promo = @promos_factory.crear(nombre_promo, descuento_sobre_el_total)
     promo.id = @id_promos
+    producto = @repositorio_productos.find_by_nombre(producto_al_que_aplica)
+    promo.productos << producto if producto
+    @repositorio_promos.save(promo)
     promo
   end
 
