@@ -99,6 +99,20 @@ describe 'Sistema' do
       expect(total).to eq(10.0)
     end
 
+    xit 'no aplica el descuento de la promo fin de semana a un producto ajeno a la promo siendo sabado' do
+      proveedor_de_fecha = ProveedorDeFechaMock.new
+      proveedor_de_fecha.configurar_fecha('2020-05-02')
+      sistema = Sistema.new(repositorio_productos, repositorio_carritos, repositorio_promos, proveedor_de_fecha)
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.crear_producto('Cereal', 5)
+      sistema.cargar_promo('finde', 'Gaseosa', 30)
+
+      sistema.agregar_al_carrito(1, 'Cereal', 1)
+      total = sistema.checkout_carrito(1, 'efectivo')
+
+      expect(total).to eq(5.0)
+    end
+
     it 'lanza PromoVigente al dar de alta una promo sobre un producto que ya tiene promo' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
