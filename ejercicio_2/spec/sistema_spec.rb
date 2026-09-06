@@ -141,7 +141,7 @@ describe 'Sistema' do
   end
 
   describe '#2x1' do
-    it 'compro dos productos la promo no aplica' do
+    it 'no compro dos productos la promo no aplica' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.crear_producto('Cereal', 5)
       sistema.cargar_promo('2x1', 'Gaseosa', 50)
