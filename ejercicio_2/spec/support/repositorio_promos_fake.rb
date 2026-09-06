@@ -27,12 +27,6 @@ class RepositorioPromosFake
     end
   end
 
-  def find_por_producto(nombre_producto)
-    @promos.find do |promo|
-      promo.productos.any? { |producto| producto.nombre == nombre_producto }
-    end
-  end
-
   def delete_all
     @promos.clear
   end

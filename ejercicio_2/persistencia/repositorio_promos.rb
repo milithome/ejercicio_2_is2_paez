@@ -19,15 +19,6 @@ class RepositorioPromos < AbstractRepository
     found.nil? ? nil : load_object(found)
   end
 
-  def find_por_producto(nombre_producto)
-    found = dataset
-            .join(:promos_productos, id_promo: :id)
-            .join(:productos, id: Sequel[:promos_productos][:id_producto])
-            .where(Sequel[:productos][:nombre] => nombre_producto)
-            .first
-    found.nil? ? nil : load_object(found)
-  end
-
   protected
 
   def load_object(a_hash)
