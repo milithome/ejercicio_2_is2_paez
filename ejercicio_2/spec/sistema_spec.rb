@@ -135,7 +135,7 @@ describe 'Sistema' do
       expect { sistema.cargar_promo('tarjeta', 'Gaseosa', 70) }.to raise_error(PromoYaCargada)
     end
 
-    xit 'lanza ProductoInexistente al dar de alta promo con producto no dado de alta' do
+    it 'lanza ProductoInexistente al dar de alta promo con producto no dado de alta' do
       expect { sistema.cargar_promo('tarjeta', 'Gaseosa', 70) }.to raise_error(ProductoInexistente)
     end
   end
