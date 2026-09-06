@@ -140,6 +140,17 @@ describe 'Sistema' do
     end
   end
 
+  describe '#2x1' do
+    xit 'compro dos productos la promo no aplica' do
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.crear_producto('Cereal', 5)
+      sistema.cargar_promo('2x1', 'Gaseosa', 50)
+      sistema.agregar_al_carrito(1, 'Cereales', 1)
+      monto_a_pagar = sistema.checkout_carrito(1, 'Efectivo')
+      expect(monto_a_pagar).to eq(5.0)
+    end
+  end
+
   describe '#reset' do
     it 'limpia productos' do
       sistema.crear_producto('Gaseosa', 10)
