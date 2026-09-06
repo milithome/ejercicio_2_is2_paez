@@ -40,7 +40,7 @@ describe 'FinDeSemana' do
       promo.productos << gaseosa
     end
 
-    xit 'descuenta sobre los productos de la promo siendo sabado' do
+    it 'descuenta sobre los productos de la promo siendo sabado' do
       proveedor_de_fecha.configurar_fecha('2020-05-02')
       items = [{ producto: gaseosa, cantidad: 1 }]
 
