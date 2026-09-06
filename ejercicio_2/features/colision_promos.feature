@@ -8,7 +8,6 @@ Antecedentes:
   Y el producto "Cereal" que cuesta 5
   Y el producto "Agua" que cuesta 8
 
-@wip
 Escenario: EC1 - Cuando tengo varias promos que aplican sobre el mismo producto solo aplica la primera
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
   Dado la promo DosPorUno para el producto "Gaseosa"
