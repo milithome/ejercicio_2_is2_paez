@@ -40,8 +40,8 @@ Escenario: EC2 - Cuando tengo promo tarjetas y 2x1 y pago con efectivo aplica 2x
   Y pago con "tarjeta"
   Entonces el monto a pagar es 20.0
 
-@wip
-Escenario: EC5 - Cuando tengo dos promos del mismo sobre el mismo producto aplica la primera
+
+  Escenario: EC5 - Cuando tengo dos promos del mismo sobre el mismo producto aplica la primera
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
   Dado la promo DosPorUno para el producto "Gaseosa"
   Cuando compro 2 unidad del producto "Gaseosa"
