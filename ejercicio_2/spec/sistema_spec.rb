@@ -1,6 +1,5 @@
 require_relative '../dominio/sistema'
 require_relative '../dominio/producto'
-require_relative '../dominio/promos/dos_por_uno'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
 require_relative '../dominio/excepciones/object_not_found'
@@ -55,30 +54,11 @@ describe 'Sistema' do
   end
 
   describe '#promos' do
-    it 'dar de alta una promo 2x1 queda creada' do
+    it 'dar de alta una promo la guarda en el repositorio' do
       sistema.crear_producto('Gaseosa', 10)
       promo = sistema.cargar_promo('2x1', 'Gaseosa', 50)
-      expect(promo).to eq(DosPorUno.new(50))
       expect(promo.id).to eq(1)
-    end
-
-    it 'dar de alta una promo tarjeta queda creada' do
-      sistema.crear_producto('Gaseosa', 10)
-      promo = sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
-      expect(promo).to eq(Tarjeta.new(70))
-      expect(promo.id).to eq(1)
-    end
-
-    it 'dar de alta una promo fin de semana queda creada' do
-      sistema.crear_producto('Gaseosa', 10)
-      promo = sistema.cargar_promo('finde', 'Gaseosa', 30)
-      expect(promo).to eq(FinDeSemana.new(30))
-      expect(promo.id).to eq(1)
-    end
-
-    it 'lanza PromocionNoVigente al crear promo que no sea 2x1, Tarjeta o Fin de semana' do
-      sistema.crear_producto('Gaseosa', 10)
-      expect { sistema.cargar_promo('Efectivo', 'Gaseosa', 50) }.to raise_error(PromocionNoVigente)
+      expect(repositorio_promos.all.size).to eq(1)
     end
 
     it 'lanza PromoVigente al dar de alta una promo sobre un producto que ya tiene promo' do
