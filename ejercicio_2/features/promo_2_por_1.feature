@@ -27,7 +27,7 @@ Escenario: E3 - Cuando dos productos de la promo pago 1
   Y pago con "efectivo"
   Entonces el monto a pagar es 10.0
 
-@wip
+
 Escenario: E4 - La Promo aplica independiente del modo de pago
   Dado la promo DosPorUno para el producto "Gaseosa"
   Cuando compro 2 unidades del producto "Gaseosa"
