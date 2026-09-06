@@ -61,7 +61,7 @@ describe 'Sistema' do
       expect(repositorio_promos.all.size).to eq(1)
     end
 
-    xit 'crea la promo fin de semana pasándole el proveedor de fecha' do
+    it 'crea la promo fin de semana pasándole el proveedor de fecha' do
       proveedor_de_fecha = double('proveedor de fecha')
       sistema = Sistema.new(repositorio_productos, repositorio_carritos, repositorio_promos, proveedor_de_fecha)
       sistema.crear_producto('Gaseosa', 10)
