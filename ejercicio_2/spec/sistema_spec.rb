@@ -141,12 +141,12 @@ describe 'Sistema' do
   end
 
   describe '#2x1' do
-    xit 'compro dos productos la promo no aplica' do
+    it 'compro dos productos la promo no aplica' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.crear_producto('Cereal', 5)
       sistema.cargar_promo('2x1', 'Gaseosa', 50)
       sistema.agregar_al_carrito(1, 'Cereal', 1)
-      monto_a_pagar = sistema.checkout_carrito(1, 'Efectivo')
+      monto_a_pagar = sistema.checkout_carrito(1, 'efectivo')
       expect(monto_a_pagar).to eq(5.0)
     end
   end
