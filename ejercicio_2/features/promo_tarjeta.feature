@@ -20,7 +20,7 @@ Escenario: ET2 - Cuando compro producto que tiene promo tarjeta y pago con efect
   Y pago con "efectivo"
   Entonces el monto a pagar es 10.0
 
-@wip
+
 Escenario: ET3 - Cuando tengo promo tarjeta sobre un producto y compro otro producto y pago con tarjeta no tengo descuento
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
   Cuando compro 1 unidades del producto "Cereal"
