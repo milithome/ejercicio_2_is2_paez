@@ -7,16 +7,18 @@ require_relative 'excepciones/object_not_found'
 require_relative 'carrito'
 require_relative 'caja'
 require_relative 'promos_factory'
+require_relative 'proveedor_de_fecha'
 require_relative 'excepciones/cantidad_invalida'
 require_relative 'excepciones/promo_vigente'
 class Sistema
-  def initialize(repositorio_productos = nil, repositorio_carritos = nil, repositorio_promos = nil)
+  def initialize(repositorio_productos = nil, repositorio_carritos = nil, repositorio_promos = nil, # rubocop:disable Metrics/ParameterLists
+                 proveedor_de_fecha = ProveedorDeFecha.new)
     @repositorio_productos = repositorio_productos
     @repositorio_carritos = repositorio_carritos
     @repositorio_promos = repositorio_promos
     @cobrador_caja = Caja.new
     @id_promos = 0
-    @promos_factory = PromosFactory.new
+    @promos_factory = PromosFactory.new(proveedor_de_fecha)
   end
 
   def crear_producto(nombre, precio)
