@@ -7,7 +7,6 @@ Antecedentes:
   Y el producto "Hamburguesa" que cuesta 20
   Y el producto "Cereal" que cuesta 5
 
-@wip
 Escenario: EF1 - Cuando compro un sabado y tengo promo fin de semana tengo descuento
   Dado la promo FinDeSemana para el producto "Gaseosa" con 30 %
   Cuando compro 1 unidad del producto "Gaseosa"
