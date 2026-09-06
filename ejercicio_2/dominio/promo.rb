@@ -16,5 +16,7 @@ class Promo
     raise NotImplementedError, "#{self.class} debe implementar nombre"
   end
 
-  def aplicar_promo; end
+  def aplicar_promo(_items)
+    raise NotImplementedError, "#{self.class} debe implementar aplicar_promo"
+  end
 end
