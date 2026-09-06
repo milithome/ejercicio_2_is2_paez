@@ -7,7 +7,7 @@ Antecedentes:
   Y el producto "Hamburguesa" que cuesta 20
   Y el producto "Cereal" que cuesta 5
 
-@wip
+
 Escenario: E1 - Cuando no compro dos productos la promo no aplica
   Dado la promo DosPorUno para el producto "Gaseosa"
   Cuando compro 1 unidad del producto "Cereal"
