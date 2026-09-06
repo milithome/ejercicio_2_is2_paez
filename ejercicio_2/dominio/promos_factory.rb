@@ -12,7 +12,7 @@ class PromosFactory
   def crear(nombre_promo, descuento_sobre_el_total)
     case nombre_promo
     when '2x1'
-      DosPorUno.new(descuento_sobre_el_total)
+      DosPorUno.new
     when 'tarjeta'
       Tarjeta.new(descuento_sobre_el_total)
     when 'finde'

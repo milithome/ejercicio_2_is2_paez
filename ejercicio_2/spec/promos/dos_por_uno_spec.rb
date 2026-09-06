@@ -2,7 +2,7 @@ require_relative '../../dominio/promos/dos_por_uno'
 require_relative '../../dominio/producto'
 
 describe 'DosPorUno' do
-  let(:promo) { DosPorUno.new(50) }
+  let(:promo) { DosPorUno.new }
   let(:gaseosa) { Producto.new('Gaseosa', 10, 1) }
   let(:cereal) { Producto.new('Cereal', 5, 2) }
 
@@ -12,6 +12,10 @@ describe 'DosPorUno' do
 
   it 'se identifica como 2x1' do
     expect(promo.nombre).to eq('2x1')
+  end
+
+  it 'se crea con su descuento de la segunda unidad' do
+    expect(promo.descuento_sobre_el_total).to eq(50)
   end
 
   it 'no descuenta si no se compra ningun producto de la promo' do

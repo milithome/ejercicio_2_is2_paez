@@ -7,8 +7,12 @@ require_relative '../dominio/excepciones/promocion_no_vigente'
 describe 'PromosFactory' do
   let(:factory) { PromosFactory.new }
 
+  it 'crea una promo 2x1 sin descuento' do
+    expect(factory.crear('2x1', nil)).to eq(DosPorUno.new)
+  end
+
   it 'crea una promo 2x1' do
-    expect(factory.crear('2x1', 50)).to eq(DosPorUno.new(50))
+    expect(factory.crear('2x1', 50)).to eq(DosPorUno.new)
   end
 
   it 'crea una promo tarjeta' do

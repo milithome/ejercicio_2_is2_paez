@@ -45,15 +45,15 @@ describe 'Promo' do
 
   describe '#==' do
     it 'son iguales si son de la misma clase y descuento' do
-      expect(DosPorUno.new(50)).to eq(DosPorUno.new(50))
+      expect(Promo.new(50)).to eq(Promo.new(50))
     end
 
     it 'no son iguales si el descuento difiere' do
-      expect(DosPorUno.new(50)).not_to eq(DosPorUno.new(30))
+      expect(Promo.new(50)).not_to eq(Promo.new(30))
     end
 
     it 'no son iguales si son de distinta clase' do
-      expect(DosPorUno.new(50)).not_to eq(Promo.new(50))
+      expect(DosPorUno.new).not_to eq(Promo.new(50))
     end
   end
 
