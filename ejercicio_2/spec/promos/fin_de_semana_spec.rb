@@ -21,7 +21,7 @@ describe 'FinDeSemana' do
     expect(FinDeSemana.new(30)).not_to eq(FinDeSemana.new(10))
   end
 
-  xit 'se crea con un proveedor de fecha' do
+  it 'se crea con un proveedor de fecha' do
     proveedor_de_fecha = double('proveedor de fecha')
 
     promo = FinDeSemana.new(30, proveedor_de_fecha)
