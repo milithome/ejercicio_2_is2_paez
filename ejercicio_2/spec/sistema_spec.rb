@@ -251,7 +251,7 @@ describe 'Sistema' do
         expect(monto_a_pagar).to eq(20.0)
       end
 
-      xit 'tengo dos promos del mismo sobre el mismo producto aplica la primera' do
+      it 'tengo dos promos del mismo sobre el mismo producto aplica la primera' do
         sistema.crear_producto('Gaseosa', 10)
         sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
         sistema.cargar_promo('2x1', 'Gaseosa', 50)
