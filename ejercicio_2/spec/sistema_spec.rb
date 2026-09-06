@@ -8,11 +8,13 @@ require_relative '../dominio/excepciones/object_not_found'
 require_relative '../dominio/excepciones/carrito_vacio'
 require_relative 'support/repositorio_productos_fake'
 require_relative 'support/repositorio_carritos_fake'
+require_relative 'support/repositorio_promos_fake'
 
 describe 'Sistema' do
   let(:repositorio_productos) { RepositorioProductosFake.new }
   let(:repositorio_carritos) { RepositorioCarritosFake.new }
-  let(:sistema) { Sistema.new(repositorio_productos, repositorio_carritos) }
+  let(:repositorio_promos) { RepositorioPromosFake.new }
+  let(:sistema) { Sistema.new(repositorio_productos, repositorio_carritos, repositorio_promos) }
 
   describe '#crear_producto' do
     it 'crea y guarda un producto cuando el nombre no existe todavia' do

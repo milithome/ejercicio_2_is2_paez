@@ -8,10 +8,12 @@ require_relative 'carrito'
 require_relative 'caja'
 require_relative 'promos_factory'
 require_relative 'excepciones/cantidad_invalida'
+require_relative 'excepciones/promo_ya_cargada'
 class Sistema
-  def initialize(repositorio_productos = nil, repositorio_carritos = nil)
+  def initialize(repositorio_productos = nil, repositorio_carritos = nil, repositorio_promos = nil)
     @repositorio_productos = repositorio_productos
     @repositorio_carritos = repositorio_carritos
+    @repositorio_promos = repositorio_promos
     @cobrador_caja = Caja.new
     @id_promos = 0
     @promos_factory = PromosFactory.new
@@ -52,6 +54,7 @@ class Sistema
   end
 
   def reset
+    @repositorio_promos.delete_all
     @repositorio_carritos.delete_all
     @repositorio_productos.delete_all
   end
