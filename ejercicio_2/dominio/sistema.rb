@@ -54,7 +54,9 @@ class Sistema
     promo = @promos_factory.crear(nombre_promo, descuento_sobre_el_total)
     promo.id = @id_promos
     producto = @repositorio_productos.find_by_nombre(producto_al_que_aplica)
-    promo.productos << producto if producto
+    raise ProductoInexistente unless producto
+
+    promo.productos << producto
     @repositorio_promos.save(promo)
     promo
   end

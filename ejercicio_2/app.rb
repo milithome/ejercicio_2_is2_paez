@@ -135,6 +135,16 @@ rescue PromocionNoVigente
   {
     error: 'La promocion ingresada no se encuentra vigente'
   }.to_json
+rescue ProductoInexistente
+  status 400
+  {
+    error: 'El producto de la promo no existe'
+  }.to_json
+rescue PromoYaCargada
+  status 400
+  {
+    error: 'La promo ya se encuentra cargada'
+  }.to_json
 end
 
 get '/openapi.json' do
