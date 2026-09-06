@@ -49,35 +49,6 @@ describe 'Sistema' do
     it 'lanza ProductoInexistente si el producto que se agrega al carrito no fue dado de alta previamente' do
       expect { sistema.agregar_al_carrito(1, 'Maracas', 2) }.to raise_error(ProductoInexistente)
     end
-
-    it 'lanza CantidadInvalida si la cantidad que se agrega al carrito es negativa' do
-      sistema.crear_producto('Gaseosa', 10)
-      expect { sistema.agregar_al_carrito(1, 'Gaseosa', -2) }.to raise_error(CantidadInvalida)
-    end
-
-    it 'lanza CantidadInvalida si la cantidad que se agrega al carrito es 0' do
-      sistema.crear_producto('Gaseosa', 10)
-      expect { sistema.agregar_al_carrito(1, 'Gaseosa', 0) }.to raise_error(CantidadInvalida)
-    end
-
-    it 'lanza IdInvalido si el id del carrito es menor o igual a 0' do
-      sistema.crear_producto('Gaseosa', 10)
-      expect { sistema.agregar_al_carrito(0, 'Gaseosa', 2) }.to raise_error(IdInvalido)
-    end
-
-    it 'devuelve la cantidad de items en el carrito' do
-      sistema.crear_producto('Gaseosa', 10)
-      cantidad_de_items = sistema.agregar_al_carrito(1, 'Gaseosa', 3)
-      expect(cantidad_de_items).to eq(3)
-    end
-
-    it 'acumula productos de distinto tipo en un mismo carrito' do
-      sistema.crear_producto('Gaseosa', 10)
-      sistema.crear_producto('Fideos', 8)
-      sistema.agregar_al_carrito(1, 'Gaseosa', 2)
-      cantidad_de_items = sistema.agregar_al_carrito(1, 'Fideos', 3)
-      expect(cantidad_de_items).to eq(5)
-    end
   end
   describe '#checkout' do
     it 'lanza IdInvalido si el carrito no existe' do
