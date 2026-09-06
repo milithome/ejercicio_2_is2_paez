@@ -173,6 +173,18 @@ describe 'Sistema' do
       monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
       expect(monto_a_pagar).to eq(10.0)
     end
+
+    it 'aplica solamente sobre los producto de la promo' do
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.crear_producto('Hamburguesa', 20)
+      sistema.crear_producto('Cereal', 5)
+      sistema.cargar_promo('2x1', 'Gaseosa', 50)
+      sistema.agregar_al_carrito(1, 'Gaseosa', 2)
+      sistema.agregar_al_carrito(1, 'Hamburguesa', 2)
+      sistema.agregar_al_carrito(1, 'Cereal', 2)
+      monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
+      expect(monto_a_pagar).to eq(60)
+    end
   end
 
   describe '#reset' do
