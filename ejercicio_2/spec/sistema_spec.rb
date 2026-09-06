@@ -99,7 +99,7 @@ describe 'Sistema' do
       expect(total).to eq(10.0)
     end
 
-    xit 'no aplica el descuento de la promo fin de semana a un producto ajeno a la promo siendo sabado' do
+    it 'no aplica el descuento de la promo fin de semana a un producto ajeno a la promo siendo sabado' do
       proveedor_de_fecha = ProveedorDeFechaMock.new
       proveedor_de_fecha.configurar_fecha('2020-05-02')
       sistema = Sistema.new(repositorio_productos, repositorio_carritos, repositorio_promos, proveedor_de_fecha)
