@@ -13,7 +13,7 @@ Escenario: ET1 - Cuando compro producto que tiene promo tarjeta y pago con tarje
   Y pago con "tarjeta"
   Entonces el monto a pagar es 3.0
 
-@wip
+
 Escenario: ET2 - Cuando compro producto que tiene promo tarjeta y pago con efectivo No obtengo descuento
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
   Cuando compro 1 unidades del producto "Gaseosa"
