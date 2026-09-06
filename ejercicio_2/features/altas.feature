@@ -14,7 +14,6 @@ Característica: Altas
       Cuando creo otro producto "Gaseosa"
       Entonces entonces obtengo error
 
-  @wip
   Regla: no pueden crearse promos con precio negativo
 
     Escenario: AP2 - Cuando doy de alta una promo con descuento negativo obtengo error
