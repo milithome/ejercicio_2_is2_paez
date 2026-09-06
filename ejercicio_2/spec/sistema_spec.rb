@@ -140,7 +140,7 @@ describe 'Sistema' do
       expect { sistema.cargar_promo('tarjeta', 'Gaseosa', 70) }.to raise_error(ProductoInexistente)
     end
 
-    xit 'lanza DescuentoInvalido no pueden crearse promos con precio negativo' do
+    it 'lanza DescuentoInvalido no pueden crearse promos con precio negativo' do
       expect { sistema.cargar_promo('tarjeta', 'Gaseosa', -1) }.to raise_error(DescuentoInvalido)
     end
   end
