@@ -5,7 +5,7 @@ class DosPorUno < Promo
     '2x1'
   end
 
-  def aplicar_promo(items)
+  def aplicar_promo(items, _metodo_de_pago)
     productos_de_la_promo = @productos.map(&:id)
     items.sum do |item|
       if productos_de_la_promo.include?(item[:producto].id)

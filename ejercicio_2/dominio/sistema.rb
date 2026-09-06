@@ -43,7 +43,7 @@ class Sistema
     raise ObjectNotFound unless carrito
 
     @cobrador_caja.metodo_de_pago_valido(metodo_de_pago)
-    @cobrador_caja.cobrar_carrito(carrito, @repositorio_promos.all)
+    @cobrador_caja.cobrar_carrito(carrito, metodo_de_pago, @repositorio_promos.all)
   end
 
   def cargar_promo(nombre_promo, producto_al_que_aplica, descuento_sobre_el_total)
