@@ -145,6 +145,11 @@ rescue PromoYaCargada
   {
     error: 'La promo ya se encuentra cargada'
   }.to_json
+rescue DescuentoInvalido
+  status 400
+  {
+    error: 'El descuento no puede ser menor o igual a 0'
+  }.to_json
 end
 
 get '/openapi.json' do
