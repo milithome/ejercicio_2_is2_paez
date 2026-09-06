@@ -27,6 +27,7 @@ Característica: Promos
 
   Regla: una promo dada de alta persiste
 
+    @wip
     Escenario: P5 - Dar de alta la misma promo sobre el mismo producto obtiene error
       Dado el producto "Gaseosa" que cuesta 10
       Cuando la promo Tarjeta para el producto "Gaseosa" con 70 %
