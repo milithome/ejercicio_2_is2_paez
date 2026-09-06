@@ -1,5 +1,6 @@
 require_relative '../dominio/sistema'
 require_relative '../dominio/producto'
+require_relative '../dominio/proveedor_de_fecha_mock'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
 require_relative '../dominio/excepciones/object_not_found'
@@ -70,6 +71,19 @@ describe 'Sistema' do
 
       expect(promo).to be_a(FinDeSemana)
       expect(promo.proveedor_de_fecha).to eq(proveedor_de_fecha)
+    end
+
+    xit 'aplica el descuento de la promo fin de semana siendo domingo' do
+      proveedor_de_fecha = ProveedorDeFechaMock.new
+      proveedor_de_fecha.configurar_fecha('2020-05-03')
+      sistema = Sistema.new(repositorio_productos, repositorio_carritos, repositorio_promos, proveedor_de_fecha)
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.cargar_promo('finde', 'Gaseosa', 30)
+
+      sistema.agregar_al_carrito(1, 'Gaseosa', 1)
+      total = sistema.checkout_carrito(1, 'efectivo')
+
+      expect(total).to eq(7.0)
     end
 
     it 'lanza PromoVigente al dar de alta una promo sobre un producto que ya tiene promo' do
