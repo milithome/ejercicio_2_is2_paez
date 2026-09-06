@@ -125,6 +125,11 @@ post '/promos' do
   id = promo.id
   status 201
   { id_promo: id }.to_json
+rescue PromocionNoVigente
+  status 400
+  {
+    error: 'La promocion ingresada no se encuentra vigente'
+  }.to_json
 end
 
 get '/openapi.json' do
