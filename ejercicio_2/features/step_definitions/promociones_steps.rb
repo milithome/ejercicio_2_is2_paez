@@ -9,7 +9,8 @@ end
 Dado('la promo DosPorUno para el producto {string}') do |producto|
   @request = {
     "nombre": DESCUENTO_2_POR_1,
-    "producto": producto
+    "producto": producto,
+    "descuento": 50
   }
   @response = Faraday.post(PROMO_URL, @request.to_json, 'Content-Type' => 'application/json')
 end
