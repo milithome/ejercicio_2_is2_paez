@@ -150,7 +150,7 @@ describe 'Sistema' do
       expect(monto_a_pagar).to eq(5.0)
     end
 
-    xit 'un producto de la promo, la promo no aplica' do
+    it 'un producto de la promo, la promo no aplica' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.cargar_promo('2x1', 'Gaseosa', 50)
       sistema.agregar_al_carrito(1, 'Gaseosa', 1)
