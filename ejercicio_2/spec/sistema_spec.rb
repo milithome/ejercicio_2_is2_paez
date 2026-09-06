@@ -187,7 +187,7 @@ describe 'Sistema' do
     end
   end
   describe '#tarjeta' do
-    xit 'compro producto que tiene promo tarjeta y pago con tarjeta obtengo descuento' do
+    it 'compro producto que tiene promo tarjeta y pago con tarjeta obtengo descuento' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
       sistema.agregar_al_carrito(1, 'Gaseosa', 1)
