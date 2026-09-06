@@ -54,7 +54,7 @@ describe 'FinDeSemana' do
       expect(promo.aplicar_promo(items, 'efectivo')).to eq(3)
     end
 
-    xit 'no descuenta sobre los productos de la promo un dia de semana' do
+    it 'no descuenta sobre los productos de la promo un dia de semana' do
       proveedor_de_fecha.configurar_fecha('2020-05-04')
       items = [{ producto: gaseosa, cantidad: 1 }]
 
