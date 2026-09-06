@@ -19,6 +19,10 @@ class RepositorioPromos < AbstractRepository
     found.nil? ? nil : load_object(found)
   end
 
+  def all
+    load_collection dataset.order(:id).all
+  end
+
   protected
 
   def load_object(a_hash)
