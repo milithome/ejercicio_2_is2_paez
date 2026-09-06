@@ -203,7 +203,7 @@ describe 'Sistema' do
       expect(monto_a_pagar).to eq(10.0)
     end
 
-    xit 'tengo promo tarjeta sobre un producto y compro otro producto y pago con tarjeta no tengo descuento' do
+    it 'tengo promo tarjeta sobre un producto y compro otro producto y pago con tarjeta no tengo descuento' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.crear_producto('Cereal', 5)
       sistema.cargar_promo('tarjeta', 'Gaseosa', 50)
