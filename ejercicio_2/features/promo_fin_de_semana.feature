@@ -21,7 +21,6 @@ Escenario: EF2 - Cuando compro un domingo y tengo promo fin de semana tengo desc
   Y pago con "efectivo"
   Entonces el monto a pagar es 7.0
 
-@wip
 Escenario: EF3 - Cuando compro un lunes y tengo promo fin de semana no tengo descuento
   Dado la promo FinDeSemana para el producto "Gaseosa" con 30 %
   Cuando compro 1 unidad del producto "Gaseosa"
