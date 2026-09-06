@@ -7,6 +7,18 @@ class RepositorioPromos < AbstractRepository
   self.table_name = :promos
   self.model_class = 'Promo'
 
+  def find_por_nombre_y_producto(nombre_promo, nombre_producto)
+    found = dataset
+            .join(:promos_productos, id_promo: :id)
+            .join(:productos, id: Sequel[:promos_productos][:id_producto])
+            .where(
+              Sequel[:promos][:nombre] => nombre_promo,
+              Sequel[:productos][:nombre] => nombre_producto
+            )
+            .first
+    found.nil? ? nil : load_object(found)
+  end
+
   protected
 
   def load_object(a_hash)

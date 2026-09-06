@@ -7,15 +7,24 @@ class RepositorioPromosFake
   end
 
   def save(promo)
-    if promo.id.nil?
-      promo.id = @next_id
-      @next_id += 1
-      @promos << promo
+    indice = @promos.index { |p| p.id == promo.id }
+    if indice
+      @promos[indice] = promo
     else
-      index = @promos.index { |p| p.id == promo.id }
-      @promos[index] = promo if index
+      @promos << promo
+      if promo.id.nil?
+        promo.id = @next_id
+        @next_id += 1
+      end
     end
     promo
+  end
+
+  def find_por_nombre_y_producto(nombre_promo, nombre_producto)
+    @promos.find do |promo|
+      promo.nombre == nombre_promo &&
+        promo.productos.any? { |producto| producto.nombre == nombre_producto }
+    end
   end
 
   def delete_all
