@@ -1,0 +1,1 @@
+class PromoYaCargada < StandardError; end
