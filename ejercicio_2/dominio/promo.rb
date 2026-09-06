@@ -1,0 +1,2 @@
+class Promo
+end

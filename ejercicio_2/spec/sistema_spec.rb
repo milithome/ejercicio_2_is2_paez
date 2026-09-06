@@ -1,7 +1,7 @@
 require_relative '../dominio/sistema'
 require_relative '../dominio/carrito'
 require_relative '../dominio/producto'
-require_relative '../dominio/dos_por_uno'
+require_relative '../dominio/promos/dos_por_uno'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
 require_relative '../dominio/excepciones/object_not_found'
@@ -115,9 +115,9 @@ describe 'Sistema' do
       expect(promo.id).to eq(1)
     end
 
-    xit 'dar de alta una promo fin de semana queda creada' do
+    it 'dar de alta una promo fin de semana queda creada' do
       sistema.crear_producto('Gaseosa', 10)
-      promo = sistema.cargar_promo('FinDeSemana', 'Gaseosa', 30)
+      promo = sistema.cargar_promo('finde', 'Gaseosa', 30)
       expect(promo).to eq(FinDeSemana.new(30))
       expect(promo.id).to eq(1)
     end

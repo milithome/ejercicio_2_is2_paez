@@ -6,9 +6,9 @@ require_relative 'excepciones/producto_inexistente'
 require_relative 'excepciones/object_not_found'
 require_relative 'carrito'
 require_relative 'caja'
-require_relative 'dos_por_uno'
-require_relative 'tarjeta'
-require_relative 'fin_de_semana'
+require_relative 'promos/dos_por_uno'
+require_relative 'promos/tarjeta'
+require_relative 'promos/fin_de_semana'
 require_relative 'excepciones/cantidad_invalida'
 class Sistema
   def initialize(repositorio_productos = nil, repositorio_carritos = nil)
@@ -52,7 +52,7 @@ class Sistema
       DosPorUno.new(descuento_sobre_el_total, @id_promos)
     when 'tarjeta'
       Tarjeta.new(descuento_sobre_el_total, @id_promos)
-    when 'FinDeSemana'
+    when 'finde'
       FinDeSemana.new(descuento_sobre_el_total, @id_promos)
     end
   end
