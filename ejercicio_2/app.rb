@@ -28,7 +28,7 @@ configure do
       Sistema.new(
         RepositorioProductos.new,
         RepositorioCarritos.new,
-        RepositorioPromos.new,
+        RepositorioPromos.new(PromosFactory.new(proveedor_de_fecha)),
         proveedor_de_fecha
       )
   customer_logger.info('Iniciando sistema...')

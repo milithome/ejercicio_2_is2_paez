@@ -7,6 +7,11 @@ class RepositorioPromos < AbstractRepository
   self.table_name = :promos
   self.model_class = 'Promo'
 
+  def initialize(promos_factory = PromosFactory.new)
+    super()
+    @promos_factory = promos_factory
+  end
+
   def find_por_nombre_y_producto(nombre_promo, nombre_producto)
     found = dataset
             .join(:promos_productos, id_promo: :id)
@@ -26,7 +31,7 @@ class RepositorioPromos < AbstractRepository
   protected
 
   def load_object(a_hash)
-    promo = PromosFactory.new.crear(a_hash[:nombre], a_hash[:descuento])
+    promo = @promos_factory.crear(a_hash[:nombre], a_hash[:descuento])
     promo.id = a_hash[:id]
     productos_dataset(a_hash[:id]).each do |producto_hash|
       promo.productos << Producto.new(
