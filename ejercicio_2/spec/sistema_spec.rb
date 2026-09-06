@@ -241,6 +241,15 @@ describe 'Sistema' do
         monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
         expect(monto_a_pagar).to eq(9.0)
       end
+
+      xit 'tengo promo 2x1 y tarjeta y pago con tarjeta aplica 2x1' do
+        sistema.crear_producto('Gaseosa', 10)
+        sistema.cargar_promo('2x1', 'Gaseosa', 50)
+        sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
+        sistema.agregar_al_carrito(1, 'Gaseosa', 3)
+        monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
+        expect(monto_a_pagar).to eq(20.0)
+      end
     end
   end
   describe '#reset' do
