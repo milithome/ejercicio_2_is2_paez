@@ -143,6 +143,12 @@ describe 'Sistema' do
     it 'lanza DescuentoInvalido no pueden crearse promos con precio negativo' do
       expect { sistema.cargar_promo('tarjeta', 'Gaseosa', -1) }.to raise_error(DescuentoInvalido)
     end
+
+    xit 'lanza PromoVigente al no poder crearse mas de una promo sobre el mismo producto' do
+      sistema.crear_producto('Yerba', 5)
+      sistema.cargar_promo('tarjeta', 'Yerba', 10)
+      expect { sistema.cargar_promo('tarjeta', 'Yerba', 20) }.to raise_error(PromoVigente)
+    end
   end
 
   describe '#2x1' do
