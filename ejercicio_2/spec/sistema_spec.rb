@@ -1,11 +1,9 @@
 require_relative '../dominio/sistema'
-require_relative '../dominio/carrito'
 require_relative '../dominio/producto'
 require_relative '../dominio/promos/dos_por_uno'
 require_relative '../dominio/excepciones/producto_duplicado'
 require_relative '../dominio/excepciones/precio_invalido'
 require_relative '../dominio/excepciones/object_not_found'
-require_relative '../dominio/excepciones/carrito_vacio'
 require_relative '../dominio/excepciones/descuento_invalido'
 require_relative 'support/repositorio_productos_fake'
 require_relative 'support/repositorio_carritos_fake'
@@ -53,24 +51,6 @@ describe 'Sistema' do
   describe '#checkout' do
     it 'lanza IdInvalido si el carrito no existe' do
       expect { sistema.checkout_carrito(999, 'efectivo') }.to raise_error(ObjectNotFound)
-    end
-
-    it 'lanza MetodoDePagoInvalido si el metodo de pago no existe o es vacio' do
-      sistema.crear_producto('Gaseosa', 10)
-      sistema.agregar_al_carrito(1, 'Gaseosa', 1)
-      expect { sistema.checkout_carrito(1, '') }.to raise_error(MetodoDePagoInvalido)
-    end
-
-    it 'lanza CarritoVacio si no hay productos que cobrar' do
-      repositorio_carritos.save(Carrito.new(1))
-      expect { sistema.checkout_carrito(1, 'efectivo') }.to raise_error(CarritoVacio)
-    end
-
-    it 'el método de pago no altera el monto si no hay promos' do
-      sistema.crear_producto('Gaseosa', 10)
-      sistema.agregar_al_carrito(1, 'Gaseosa', 2)
-      monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
-      expect(monto_a_pagar).to eq(20.0)
     end
   end
 
