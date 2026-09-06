@@ -1,0 +1,2 @@
+class CilindradaNoSoportada < StandardError
+end

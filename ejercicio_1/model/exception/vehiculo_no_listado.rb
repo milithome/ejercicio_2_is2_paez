@@ -1,0 +1,2 @@
+class VehiculoNoListado < StandardError
+end

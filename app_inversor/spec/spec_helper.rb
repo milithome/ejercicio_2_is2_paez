@@ -13,6 +13,11 @@
 # it.
 #
 # See http://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
+
+
+require 'bundler/setup'
+require 'rspec'
+
 unless ARGV.include?('--dry-run')
   require 'simplecov'
   SimpleCov.minimum_coverage 75

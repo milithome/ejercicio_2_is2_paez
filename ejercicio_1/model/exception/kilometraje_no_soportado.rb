@@ -1,0 +1,2 @@
+class KilometrajeNoSoportado < StandardError
+end
