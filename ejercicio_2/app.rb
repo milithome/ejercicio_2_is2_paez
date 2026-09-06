@@ -140,7 +140,7 @@ rescue ProductoInexistente
   {
     error: 'El producto de la promo no existe'
   }.to_json
-rescue PromoYaCargada
+rescue PromoVigente
   status 400
   {
     error: 'La promo ya se encuentra cargada'

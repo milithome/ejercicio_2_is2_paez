@@ -8,7 +8,7 @@ require_relative 'carrito'
 require_relative 'caja'
 require_relative 'promos_factory'
 require_relative 'excepciones/cantidad_invalida'
-require_relative 'excepciones/promo_ya_cargada'
+require_relative 'excepciones/promo_vigente'
 class Sistema
   def initialize(repositorio_productos = nil, repositorio_carritos = nil, repositorio_promos = nil)
     @repositorio_productos = repositorio_productos
@@ -47,8 +47,7 @@ class Sistema
   end
 
   def cargar_promo(nombre_promo, producto_al_que_aplica, descuento_sobre_el_total)
-    raise PromoYaCargada if @repositorio_promos.find_por_nombre_y_producto(nombre_promo,
-                                                                           producto_al_que_aplica)
+    raise PromoVigente if @repositorio_promos.find_por_producto(producto_al_que_aplica)
 
     @id_promos += 1
     promo = @promos_factory.crear(nombre_promo, descuento_sobre_el_total)

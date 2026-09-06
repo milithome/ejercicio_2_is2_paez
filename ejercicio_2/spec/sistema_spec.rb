@@ -130,10 +130,10 @@ describe 'Sistema' do
       expect { sistema.cargar_promo('Efectivo', 'Gaseosa', 50) }.to raise_error(PromocionNoVigente)
     end
 
-    it 'lanza PromoYaCargada al dar de alta la misma promo sobre el mismo producto' do
+    it 'lanza PromoVigente al dar de alta una promo sobre un producto que ya tiene promo' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
-      expect { sistema.cargar_promo('tarjeta', 'Gaseosa', 70) }.to raise_error(PromoYaCargada)
+      expect { sistema.cargar_promo('tarjeta', 'Gaseosa', 70) }.to raise_error(PromoVigente)
     end
 
     it 'lanza ProductoInexistente al dar de alta promo con producto no dado de alta' do
