@@ -32,8 +32,8 @@ Escenario: EC2 - Cuando tengo promo tarjetas y 2x1 y pago con efectivo aplica 2x
   Y pago con "tarjeta"
   Entonces el monto a pagar es 9.0
 
-@wip
-Escenario: EC4 - Cuando tengo promo 2x1 y tarjeta y pago con tarjeta aplica 2x1
+
+  Escenario: EC4 - Cuando tengo promo 2x1 y tarjeta y pago con tarjeta aplica 2x1
   Dado la promo DosPorUno para el producto "Gaseosa"
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
   Cuando compro 3 unidad del producto "Gaseosa"
