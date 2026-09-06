@@ -1,4 +1,6 @@
 require_relative '../../dominio/promos/fin_de_semana'
+require_relative '../../dominio/proveedor_de_fecha_mock'
+require_relative '../../dominio/producto'
 
 describe 'FinDeSemana' do
   it 'se identifica como finde' do
@@ -27,5 +29,22 @@ describe 'FinDeSemana' do
     promo = FinDeSemana.new(30, proveedor_de_fecha)
 
     expect(promo.proveedor_de_fecha).to eq(proveedor_de_fecha)
+  end
+
+  describe '#aplicar_promo' do
+    let(:proveedor_de_fecha) { ProveedorDeFechaMock.new }
+    let(:promo) { FinDeSemana.new(30, proveedor_de_fecha) }
+    let(:gaseosa) { Producto.new('Gaseosa', 10, 1) }
+
+    before do
+      promo.productos << gaseosa
+    end
+
+    xit 'descuenta sobre los productos de la promo siendo sabado' do
+      proveedor_de_fecha.configurar_fecha('2020-05-02')
+      items = [{ producto: gaseosa, cantidad: 1 }]
+
+      expect(promo.aplicar_promo(items, 'efectivo')).to eq(3)
+    end
   end
 end
