@@ -115,7 +115,7 @@ describe 'Sistema' do
       expect(promo.id).to eq(1)
     end
 
-    xit 'dar de alta una promo fin de semana queda creada' do
+    it 'dar de alta una promo fin de semana queda creada' do
       sistema.crear_producto('Gaseosa', 10)
       promo = sistema.cargar_promo('FinDeSemana', 'Gaseosa', 30)
       expect(promo).to eq(FinDeSemana.new(30))
