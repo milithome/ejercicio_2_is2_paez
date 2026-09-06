@@ -14,7 +14,6 @@ Característica: Promos
       Cuando la promo Tarjeta para el producto "Gaseosa" con 70 %
       Entonces la promo queda creada
 
-    @wip
     Escenario: P3 - Dar de alta una promo fin de semana queda creada
       Dado el producto "Gaseosa" que cuesta 10
       Cuando la promo FinDeSemana para el producto "Gaseosa" con 30 %

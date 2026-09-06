@@ -52,7 +52,7 @@ class Sistema
       DosPorUno.new(descuento_sobre_el_total, @id_promos)
     when 'tarjeta'
       Tarjeta.new(descuento_sobre_el_total, @id_promos)
-    when 'FinDeSemana'
+    when 'finde'
       FinDeSemana.new(descuento_sobre_el_total, @id_promos)
     end
   end
