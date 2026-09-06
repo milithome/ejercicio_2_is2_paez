@@ -1,5 +1,5 @@
 # language: es
-@wip
+
 Característica: Promocion descuento de fin de semana
 
 Antecedentes:
@@ -7,6 +7,7 @@ Antecedentes:
   Y el producto "Hamburguesa" que cuesta 20
   Y el producto "Cereal" que cuesta 5
 
+@wip
 Escenario: EF1 - Cuando compro un sabado y tengo promo fin de semana tengo descuento
   Dado la promo FinDeSemana para el producto "Gaseosa" con 30 %
   Cuando compro 1 unidad del producto "Gaseosa"
@@ -14,6 +15,7 @@ Escenario: EF1 - Cuando compro un sabado y tengo promo fin de semana tengo descu
   Y pago con "efectivo"
   Entonces el monto a pagar es 7.0
 
+@wip
 Escenario: EF2 - Cuando compro un domingo y tengo promo fin de semana tengo descuento
   Dado la promo FinDeSemana para el producto "Gaseosa" con 30 %
   Cuando compro 1 unidad del producto "Gaseosa"
@@ -21,6 +23,7 @@ Escenario: EF2 - Cuando compro un domingo y tengo promo fin de semana tengo desc
   Y pago con "efectivo"
   Entonces el monto a pagar es 7.0
 
+@wip
 Escenario: EF3 - Cuando compro un lunes y tengo promo fin de semana no tengo descuento
   Dado la promo FinDeSemana para el producto "Gaseosa" con 30 %
   Cuando compro 1 unidad del producto "Gaseosa"
@@ -28,6 +31,7 @@ Escenario: EF3 - Cuando compro un lunes y tengo promo fin de semana no tengo des
   Y pago con "efectivo"
   Entonces el monto a pagar es 10.0
 
+@wip
 Escenario: EF4 - Cuando compro un sabado y tengo promo fin de semana pero no compro productos de la promo no tengo descuento
   Dado la promo FinDeSemana para el producto "Gaseosa" con 30 %
   Cuando compro 1 unidad del producto "Cereal"
