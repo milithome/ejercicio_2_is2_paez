@@ -7,7 +7,6 @@ Antecedentes:
   Y el producto "Hamburguesa" que cuesta 20
   Y el producto "Cereal" que cuesta 5
 
-@wip
 Escenario: ET1 - Cuando compro producto que tiene promo tarjeta y pago con tarjeta obtengo descuento
   Dado la promo Tarjeta para el producto "Gaseosa" con 70 %
   Cuando compro 1 unidad del producto "Gaseosa"
