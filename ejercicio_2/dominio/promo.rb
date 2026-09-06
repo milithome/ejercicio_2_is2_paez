@@ -1,10 +1,11 @@
 class Promo
-  attr_reader :descuento_sobre_el_total
+  attr_reader :descuento_sobre_el_total, :productos, :created_on, :updated_on
   attr_accessor :id
 
   def initialize(descuento_sobre_el_total, id = nil)
     @descuento_sobre_el_total = descuento_sobre_el_total
     @id = id
+    @productos = []
   end
 
   def ==(other)
