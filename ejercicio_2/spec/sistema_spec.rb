@@ -61,6 +61,17 @@ describe 'Sistema' do
       expect(repositorio_promos.all.size).to eq(1)
     end
 
+    xit 'crea la promo fin de semana pasándole el proveedor de fecha' do
+      proveedor_de_fecha = double('proveedor de fecha')
+      sistema = Sistema.new(repositorio_productos, repositorio_carritos, repositorio_promos, proveedor_de_fecha)
+      sistema.crear_producto('Gaseosa', 10)
+
+      promo = sistema.cargar_promo('finde', 'Gaseosa', 30)
+
+      expect(promo).to be_a(FinDeSemana)
+      expect(promo.proveedor_de_fecha).to eq(proveedor_de_fecha)
+    end
+
     it 'lanza PromoVigente al dar de alta una promo sobre un producto que ya tiene promo' do
       sistema.crear_producto('Gaseosa', 10)
       sistema.cargar_promo('tarjeta', 'Gaseosa', 70)
