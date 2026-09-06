@@ -56,9 +56,9 @@ end
 
 Cuando('compro {int} unidad(es) del producto {string}') do |cantidad, producto|
   @request = {
-    "idCarrito": CARRITO,
-    "nombreProducto": producto,
-    "cantidadProducto": cantidad
+    "producto": producto,
+    "cantidad": cantidad,
+    "carrito": CARRITO
   }
   @response = Faraday.post(CART_URL, @request.to_json, 'Content-Type' => 'application/json')
   expect(@response.status).to eq(200)

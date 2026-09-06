@@ -4,9 +4,9 @@ end
 
 Cuando('agrego {int} de {string}') do |cantidad, producto|
   @request = {
-    "idCarrito": @carrito_id,
-    "nombreProducto": producto,
-    "cantidadProducto": cantidad
+    "producto": producto,
+    "cantidad": cantidad,
+    "carrito": @carrito_id
   }
   @response = Faraday.post(CART_URL, @request.to_json, 'Content-Type' => 'application/json')
 end

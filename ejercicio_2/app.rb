@@ -93,9 +93,9 @@ end
 
 post '/carritos' do
   logger.debug("POST /carritos: #{@params}")
-  cantidad_items = sistema.agregar_al_carrito(@params[:idCarrito],
-                                              @params[:nombreProducto],
-                                              @params[:cantidadProducto])
+  cantidad_items = sistema.agregar_al_carrito(@params[:carrito],
+                                              @params[:producto],
+                                              @params[:cantidad])
   status 200
   { cantidad_de_items: cantidad_items }.to_json
 rescue ProductoInexistente
