@@ -202,6 +202,15 @@ describe 'Sistema' do
       monto_a_pagar = sistema.checkout_carrito(1, 'efectivo')
       expect(monto_a_pagar).to eq(10.0)
     end
+
+    xit 'tengo promo tarjeta sobre un producto y compro otro producto y pago con tarjeta no tengo descuento' do
+      sistema.crear_producto('Gaseosa', 10)
+      sistema.crear_producto('Cereal', 5)
+      sistema.cargar_promo('tarjeta', 'Gaseosa', 50)
+      sistema.agregar_al_carrito(1, 'Cereal', 1)
+      monto_a_pagar = sistema.checkout_carrito(1, 'tarjeta')
+      expect(monto_a_pagar).to eq(5.0)
+    end
   end
   describe '#reset' do
     it 'limpia productos' do
