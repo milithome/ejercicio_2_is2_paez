@@ -60,5 +60,13 @@ describe 'FinDeSemana' do
 
       expect(promo.aplicar_promo(items, 'efectivo')).to eq(0)
     end
+
+    xit 'no descuenta sobre los productos ajenos a la promo siendo sabado' do
+      proveedor_de_fecha.configurar_fecha('2020-05-02')
+      cereal = Producto.new('Cereal', 5, 2)
+      items = [{ producto: cereal, cantidad: 1 }]
+
+      expect(promo.aplicar_promo(items, 'efectivo')).to eq(0)
+    end
   end
 end
