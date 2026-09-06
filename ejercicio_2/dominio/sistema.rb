@@ -6,9 +6,7 @@ require_relative 'excepciones/producto_inexistente'
 require_relative 'excepciones/object_not_found'
 require_relative 'carrito'
 require_relative 'caja'
-require_relative 'promos/dos_por_uno'
-require_relative 'promos/tarjeta'
-require_relative 'promos/fin_de_semana'
+require_relative 'promos_factory'
 require_relative 'excepciones/cantidad_invalida'
 class Sistema
   def initialize(repositorio_productos = nil, repositorio_carritos = nil)
@@ -16,6 +14,7 @@ class Sistema
     @repositorio_carritos = repositorio_carritos
     @cobrador_caja = Caja.new
     @id_promos = 0
+    @promos_factory = PromosFactory.new
   end
 
   def crear_producto(nombre, precio)
@@ -47,14 +46,9 @@ class Sistema
 
   def cargar_promo(nombre_promo, _producto_al_que_aplica, descuento_sobre_el_total)
     @id_promos += 1
-    case nombre_promo
-    when '2x1'
-      DosPorUno.new(descuento_sobre_el_total, @id_promos)
-    when 'tarjeta'
-      Tarjeta.new(descuento_sobre_el_total, @id_promos)
-    when 'finde'
-      FinDeSemana.new(descuento_sobre_el_total, @id_promos)
-    end
+    promo = @promos_factory.crear(nombre_promo, descuento_sobre_el_total)
+    promo.id = @id_promos
+    promo
   end
 
   def reset
