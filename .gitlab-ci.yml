@@ -1,4 +1,16 @@
-image: registry.gitlab.com/fiuba-memo2/imagen-para-katas:1.11.0
+image: registry.gitlab.com/fiuba-memo2/ejemplos/restapi/restapi-dev:3.3.6
+
+services:
+  - postgres:9.5
+  - docker:dind
+
+variables:
+  POSTGRES_DB: db_test
+  POSTGRES_USER: webapi
+  POSTGRES_PASSWORD: Passw0rd!
+  TEST_DB_URL: postgres://webapi:Passw0rd!@postgres/db_test
+  DB_HOST: postgres
+  APP_MODE: test
 stages:
   - build
 
@@ -6,4 +18,3 @@ job_build:
   stage: build
   script:
     - ./build_all.sh
-

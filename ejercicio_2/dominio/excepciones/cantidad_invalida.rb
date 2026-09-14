@@ -1,0 +1,2 @@
+class CantidadInvalida < StandardError
+end

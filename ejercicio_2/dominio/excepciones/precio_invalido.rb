@@ -1,0 +1,1 @@
+class PrecioInvalido < StandardError; end

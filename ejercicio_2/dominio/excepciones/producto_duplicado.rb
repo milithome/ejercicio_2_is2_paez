@@ -1,0 +1,1 @@
+class ProductoDuplicado < StandardError; end

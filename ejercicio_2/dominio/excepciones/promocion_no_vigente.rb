@@ -1,0 +1,1 @@
+class PromocionNoVigente < StandardError; end
